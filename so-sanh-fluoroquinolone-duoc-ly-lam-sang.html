@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh Fluoroquinolone</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+:root{--bg:#c4ccda;--bg2:#b8c2d3;--card:#eef1f6;--card2:#dfe5ee;--line:#aab6c9;--tx:#0a1020;--mut:#2f3d54;--dim:#4a5a73;
+--cip:#0284c7;--lev:#7c3aed;--mox:#0d9488;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--info:#1d4ed8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:var(--bg);background-image:linear-gradient(180deg,#a9b5c9 0%,#c4ccda 100%);background-attachment:fixed;min-height:100vh;font-size:15px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+.hdr{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(10,16,32,.12)}
+.hdr h1{font-size:1.35rem;margin:0;font-weight:800;letter-spacing:-.01em}
+.hdr p{margin:2px 0 0;color:var(--mut);font-size:.85rem}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:10px;padding:7px 12px;font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit}
+.btn.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.85rem;cursor:pointer;border:2px solid var(--c);background:transparent;color:var(--c);opacity:.6;font-family:inherit}
+.chip.on{background:var(--c);color:#fff;opacity:1;box-shadow:0 4px 10px rgba(10,16,32,.25)}
+.chip small{font-weight:600;opacity:.9}
+.cnt{font-size:.82rem;color:var(--mut);font-weight:700;margin-left:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tab{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:700;font-size:.88rem;color:var(--tx);font-family:inherit}
+.tab.on{background:var(--card);box-shadow:0 5px 14px rgba(10,16,32,.18);border-color:var(--tx)}
+.ico{width:30px;height:30px;flex:none;display:inline-block}
+.ico svg{width:100%;height:100%;display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(10,16,32,.10)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fchip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer;color:var(--mut);font-family:inherit}
+.fchip.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+table.cmp{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem}
+.cmp th,.cmp td{overflow-wrap:anywhere;word-break:normal;padding:8px 9px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+.cmp thead th{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:3px solid var(--c,var(--tx));color:var(--c,var(--tx));font-size:.9rem}
+.cmp thead th .br{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
+.cmp td.k,.cmp th.k{width:15%;position:sticky;left:0;z-index:2;background:var(--card2);font-weight:800;color:var(--tx)}
+.cmp thead th.k{z-index:4;background:var(--card);color:var(--tx)}
+.cmp tr.z td:not(.k){background:rgba(10,16,32,.035)}
+.cmp tr.band td{background:var(--tx);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.02em;padding:6px 10px;position:static}
+.cmp ul{margin:0;padding-left:14px}
+.cmp li{margin:0 0 3px}
+.rf{font-size:.66rem;color:var(--info);font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--mut);margin:0 0 10px;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.qg{background:#bfe3c9;color:#0b3d1c}.qw{background:#f4dba4;color:#5a3203}.qb{background:#f1b9b9;color:#5e0f0f}.qn{background:#d3d9e4;color:#1d2a3f}
+.cmp td.q{font-weight:600}
+a.lnk{color:var(--info);font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.form label{display:block;font-size:.74rem;font-weight:800;color:var(--mut);margin-bottom:3px}
+.form input[type=number],.form select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-family:inherit;font-size:.9rem;color:var(--tx)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px;margin-top:12px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;font-weight:600;color:var(--tx);cursor:pointer}
+.crcl{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.rc{border-radius:14px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.rc .h{padding:8px 12px;color:#fff;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rc .b{padding:10px 12px;font-size:.82rem}
+.st{font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.25)}
+.dose{font-weight:800;font-size:.92rem;margin-bottom:6px}
+.rc.ok{border-color:#86c79a}.rc.warn{border-color:#e2b863}.rc.avoid{border-color:#e08a8a}.rc.contra{border-color:#b91c1c;border-width:2px}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.badge.ok{background:#bfe3c9;color:#0b3d1c}.badge.warn{background:#f4dba4;color:#5a3203}.badge.avoid{background:#f1b9b9;color:#5e0f0f}.badge.contra{background:#b91c1c;color:#fff}
+.case{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.case h3{margin:0 0 6px;font-size:.98rem}
+.case .row{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:.82rem;padding:3px 0}
+.case .row b{font-weight:800}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:800}
+.t-p{background:#bfe3c9;color:#0b3d1c}.t-a{background:#dbe4f3;color:#1d3a73}.t-x{background:#f1b9b9;color:#5e0f0f}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;margin-top:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.86rem;color:var(--tx)}
+.opt.right{background:#bfe3c9;border-color:#15803d}.opt.wrong{background:#f1b9b9;border-color:#b91c1c}
+.sec{margin-top:22px}
+.sec h2{font-size:1.1rem;margin:0 0 8px;font-weight:800}
+table.gl{width:100%;border-collapse:collapse;font-size:.8rem;table-layout:fixed}
+.gl th,.gl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.gl th{background:var(--card2)}
+.gl tr.gh td{background:var(--tx);color:#fff;font-weight:800}
+ol.refs{margin:0;padding-left:20px;font-size:.8rem}
+ol.refs li{margin-bottom:5px}
+.disc{background:#f4dba4;border:1px solid #d9a441;border-radius:12px;padding:10px 14px;font-size:.82rem;color:#4a2b02;font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:860px){table.cmp{min-width:780px}.case .row{grid-template-columns:1fr}.cmp td.k,.cmp th.k{width:120px}}
+</style>
+</head>
+<body x-data="app()" x-cloak>
+<!-- icon defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd6e4"/></linearGradient>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+<linearGradient id="g-vio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="g-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+<linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+<radialGradient id="r-red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>
+<radialGradient id="r-grn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></radialGradient>
+</defs></svg>
+
+<div class="wrap">
+  <header class="hdr">
+    <div>
+      <h1 x-text="T(DATA.title)"></h1>
+      <p x-text="T(DATA.sub)"></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn" :class="lang==='vi'&&'on'" @click="lang='vi'">Tiếng Việt</button>
+      <button class="btn" :class="lang==='en'&&'on'" @click="lang='en'">English</button>
+      <a class="lnk" href="#gloss" x-text="UI('glossLink')"></a>
+    </div>
+  </header>
+
+  <div class="chips" x-show="view==='table'||view==='matrix'">
+    <template x-for="d in DRUGS" :key="d.k">
+      <button class="chip" :class="sel.includes(d.k)&&'on'" :style="'--c:'+d.c" @click="toggle(d.k)">
+        <span x-text="sel.includes(d.k)?'✓':''"></span><span x-text="d.n"></span><small x-text="'('+d.b+')'"></small>
+      </button>
+    </template>
+    <span class="cnt" x-text="UI('comparing')+' '+sel.length+'/3 · '+selNames()"></span>
+  </div>
+
+  <nav class="tabs">
+    <template x-for="t in TABS" :key="t.k">
+      <button class="tab" :class="view===t.k&&'on'" @click="view=t.k">
+        <span class="ico" x-html="ic(t.i)"></span><span x-text="T(t.l)"></span>
+      </button>
+    </template>
+  </nav>
+
+  <!-- VIEW 1: DETAILED TABLE -->
+  <section class="panel" x-show="view==='table'">
+    <div class="filters">
+      <button class="fchip" :class="band==='all'&&'on'" @click="band='all'" x-text="UI('all')"></button>
+      <template x-for="b in BANDS" :key="b.k">
+        <button class="fchip" :class="band===b.k&&'on'" @click="band=b.k" x-text="T(b.l)"></button>
+      </template>
+    </div>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr>
+          <th class="k" x-text="UI('criteria')"></th>
+          <template x-for="d in selDrugs()" :key="d.k"><th :style="'--c:'+d.c"><span x-text="d.n"></span><span class="br" x-text="d.b"></span></th></template>
+        </tr></thead>
+        <tbody>
+          <template x-for="g in groupedRows()" :key="g.b.k">
+            <template x-for="(r,ri) in g.rows" :key="g.b.k+ri">
+              <tr :class="ri%2?'z':''">
+                <td class="k"><span x-text="T(r.l)"></span></td>
+                <template x-for="d in selDrugs()" :key="d.k">
+                  <td>
+                    <ul x-show="parts(T(r.c[d.k])).length>1"><template x-for="(p,pi) in parts(T(r.c[d.k]))" :key="pi"><li x-text="p"></li></template></ul>
+                    <span x-show="parts(T(r.c[d.k])).length<=1" x-text="T(r.c[d.k])"></span>
+                    <span class="rf" x-text="r.c[d.k][2]?' ['+r.c[d.k][2]+']':''"></span>
+                  </td>
+                </template>
+              </tr>
+            </template>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 2: QUICK MATRIX -->
+  <section class="panel" x-show="view==='matrix'">
+    <div class="legend">
+      <span><i class="sw qg"></i><span x-text="UI('lgG')"></span></span>
+      <span><i class="sw qw"></i><span x-text="UI('lgW')"></span></span>
+      <span><i class="sw qb"></i><span x-text="UI('lgB')"></span></span>
+      <span><i class="sw qn"></i><span x-text="UI('lgN')"></span></span>
+      <a class="lnk" href="#gloss" x-text="UI('glossLink')"></a>
+    </div>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr>
+          <th class="k" x-text="UI('criteria')"></th>
+          <template x-for="d in selDrugs()" :key="d.k"><th :style="'--c:'+d.c"><span x-text="d.n"></span><span class="br" x-text="d.b"></span></th></template>
+        </tr></thead>
+        <tbody>
+          <template x-for="(r,ri) in MATRIX" :key="ri">
+            <tr>
+              <td class="k" x-text="T(r.l)"></td>
+              <template x-for="d in selDrugs()" :key="d.k">
+                <td class="q" :class="'q'+r.c[d.k][0]" x-text="lang==='vi'?r.c[d.k][1]:r.c[d.k][2]"></td>
+              </template>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 3: DOSE TOOL -->
+  <section class="panel" x-show="view==='dose'">
+    <p style="margin:0 0 10px;font-size:.84rem;color:var(--mut);font-weight:600" x-text="UI('doseIntro')"></p>
+    <div class="form">
+      <div><label x-text="UI('age')"></label><input type="number" min="0" max="120" x-model.number="p.age"></div>
+      <div><label x-text="UI('wt')"></label><input type="number" min="1" max="300" step="0.1" x-model.number="p.wt"></div>
+      <div><label x-text="UI('sex')"></label><select x-model="p.sex"><option value="M" x-text="UI('male')"></option><option value="F" x-text="UI('female')"></option></select></div>
+      <div><label x-text="UI('scr')"></label><input type="number" min="0.1" step="0.01" x-model.number="p.scr"></div>
+      <div><label x-text="UI('unit')"></label><select x-model="p.unit"><option value="mgdl">mg/dL</option><option value="umol">µmol/L</option></select></div>
+      <div><label x-text="UI('dial')"></label><select x-model="p.dial"><option value="none" x-text="UI('noDial')"></option><option value="hd" x-text="UI('hd')"></option><option value="capd" x-text="UI('capd')"></option></select></div>
+      <div><label x-text="UI('cp')"></label><select x-model="p.cp"><option value="none" x-text="UI('noLiver')"></option><option value="A">Child-Pugh A</option><option value="B">Child-Pugh B</option><option value="C">Child-Pugh C</option></select></div>
+      <div><label x-text="UI('ind')"></label><select x-model="p.ind"><template x-for="i in IND" :key="i.k"><option :value="i.k" x-text="T(i.l)"></option></template></select></div>
+    </div>
+    <div class="checks">
+      <template x-for="f in FLAGS" :key="f.k"><label><input type="checkbox" x-model="p[f.k]"><span x-text="T(f.l)"></span></label></template>
+      <label><input type="checkbox" x-model="p.round"><span x-text="UI('round')"></span></label>
+    </div>
+    <div class="crcl">
+      <span x-text="UI('crclLbl')"></span>: <span x-text="crclTxt()"></span>
+    </div>
+    <div class="res">
+      <template x-for="d in DRUGS" :key="d.k">
+        <div class="rc" :class="evalDose(d.k,p).status">
+          <div class="h" :style="'background:'+d.c"><span x-text="d.n+' ('+d.b+')'"></span><span class="st" x-text="UI('s_'+evalDose(d.k,p).status)"></span></div>
+          <div class="b">
+            <div class="dose" x-text="T(evalDose(d.k,p).dose)"></div>
+            <template x-for="(n,ni) in evalDose(d.k,p).notes" :key="ni"><div style="margin:3px 0">• <span x-text="T(n)"></span></div></template>
+          </div>
+        </div>
+      </template>
+    </div>
+    <p style="margin:12px 0 0;font-size:.78rem;color:var(--mut);font-weight:600" x-text="UI('doseNote')"></p>
+  </section>
+
+  <!-- VIEW 4: CASES -->
+  <section class="panel" x-show="view==='cases'">
+    <template x-for="(c,ci) in CASES" :key="ci">
+      <div class="case">
+        <h3 x-text="T(c.t)"></h3>
+        <div class="row"><b><span class="tag t-p" x-text="UI('prefer')"></span></b><span x-text="T(c.p)"></span></div>
+        <div class="row"><b><span class="tag t-a" x-text="UI('alt')"></span></b><span x-text="T(c.a)"></span></div>
+        <div class="row"><b><span class="tag t-x" x-text="UI('avoid')"></span></b><span x-text="T(c.x)"></span></div>
+        <div class="row"><b x-text="UI('basis')"></b><span x-text="T(c.w)"></span> <span class="rf" x-text="'['+c.r+']'"></span></div>
+      </div>
+    </template>
+  </section>
+
+  <!-- VIEW 5: QUIZ -->
+  <section class="panel" x-show="view==='quiz'">
+    <template x-if="qi<QUIZ.length">
+      <div>
+        <div style="font-weight:800;margin-bottom:6px" x-text="UI('qn')+' '+(qi+1)+'/'+QUIZ.length"></div>
+        <div style="font-weight:700" x-text="T(QUIZ[qi].q)"></div>
+        <template x-for="(o,oi) in QUIZ[qi].o" :key="oi">
+          <button class="opt" :class="qa===null?'':(oi===QUIZ[qi].a?'right':(oi===qa?'wrong':''))" @click="pick(oi)" x-text="T(o)"></button>
+        </template>
+        <div x-show="qa!==null" style="margin-top:10px;background:var(--card2);border-radius:10px;padding:10px 12px;font-size:.84rem">
+          <b x-text="qa===QUIZ[qi].a?UI('right'):UI('wrong')"></b> <span x-text="T(QUIZ[qi].e)"></span> <span class="rf" x-text="'['+QUIZ[qi].r+']'"></span>
+          <div style="margin-top:8px"><button class="btn on" @click="next()" x-text="qi===QUIZ.length-1?UI('finish'):UI('next')"></button></div>
+        </div>
+      </div>
+    </template>
+    <template x-if="qi>=QUIZ.length">
+      <div>
+        <div style="font-size:1.1rem;font-weight:800" x-text="UI('score')+': '+score+'/'+QUIZ.length"></div>
+        <div style="margin-top:8px"><button class="btn on" @click="resetQuiz()" x-text="UI('again')"></button></div>
+      </div>
+    </template>
+  </section>
+
+  <!-- NOTES -->
+  <section class="sec panel">
+    <h2 x-text="UI('notes')"></h2>
+    <ol class="refs">
+      <template x-for="(n,ni) in NOTES" :key="ni"><li x-text="T(n)"></li></template>
+    </ol>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section class="sec panel" id="gloss">
+    <h2 x-text="UI('glossTitle')"></h2>
+    <div class="scroll">
+    <table class="gl">
+      <thead><tr><th style="width:16%" x-text="UI('abbr')"></th><th style="width:34%" x-text="UI('full')"></th><th x-text="UI('meaning')"></th></tr></thead>
+      <tbody>
+        <template x-for="g in GLOSS" :key="g.h">
+          <template x-for="(r,ri) in [{h:g.h,hd:true}].concat(g.rows.map(x=>({r:x})))" :key="ri">
+            <tr :class="r.hd?'gh':''">
+              <td x-show="r.hd" colspan="3" x-text="T(r.h)"></td>
+              <td x-show="!r.hd" style="font-weight:800" x-text="r.hd?'':r.r[0]"></td>
+              <td x-show="!r.hd" x-text="r.hd?'':(lang==='vi'?r.r[1]:r.r[2])"></td>
+              <td x-show="!r.hd" x-text="r.hd?'':(lang==='vi'?r.r[3]:r.r[4])"></td>
+            </tr>
+          </template>
+        </template>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section class="sec panel">
+    <h2 x-text="UI('refsTitle')"></h2>
+    <ol class="refs">
+      <template x-for="(r,ri) in REFS" :key="ri"><li x-text="r"></li></template>
+    </ol>
+    <p class="disc" style="margin-top:12px" x-text="T(DATA.disc)"></p>
+  </section>
+</div>
+
+<script>
+const DRUGS=[
+ {k:'cip',n:'Ciprofloxacin',b:'Ciprobay',c:'#0284c7'},
+ {k:'lev',n:'Levofloxacin',b:'Cravit',c:'#7c3aed'},
+ {k:'mox',n:'Moxifloxacin',b:'Avelox',c:'#0d9488'}
+];
+const DATA={
+ title:['So sánh Dược lý Lâm sàng: Ciprofloxacin · Levofloxacin · Moxifloxacin','Clinical Pharmacology Comparison: Ciprofloxacin · Levofloxacin · Moxifloxacin'],
+ sub:['Ciprobay · Cravit · Avelox — số liệu đối chiếu nhãn FDA hiện hành (ngày đối chiếu 06/10/2026)','Ciprobay · Cravit · Avelox — data cross-checked against current FDA labels (checked 2026-10-06)'],
+ disc:['Công cụ hỗ trợ thẩm định, không thay thế đánh giá lâm sàng, nhãn thuốc đang lưu hành tại Việt Nam và phác đồ của cơ sở. Số liệu đối chiếu ngày 06/10/2026; luôn kiểm tra lại nhãn hiện hành trước khi áp dụng.','A review-support tool; it does not replace clinical judgment, the locally registered product label or institutional protocols. Data checked on 2026-10-06; always re-check the current label before use.']
+};
+const UIT={
+ glossLink:['Chú giải viết tắt','Abbreviations'],comparing:['Đang so sánh','Comparing'],all:['Tất cả','All'],criteria:['Tiêu chí','Criterion'],
+ lgG:['Thuận lợi','Favourable'],lgW:['Thận trọng','Caution'],lgB:['Bất lợi / hạn chế','Unfavourable / limited'],lgN:['Trung tính','Neutral'],
+ doseIntro:['Nhập thông tin người bệnh trưởng thành để đối chiếu liều theo nhãn FDA. Chạy hoàn toàn trên trình duyệt, không lưu dữ liệu người bệnh.','Enter adult patient data to cross-check label dosing (FDA). Runs entirely in the browser; no patient data are stored.'],
+ age:['Tuổi (năm)','Age (years)'],wt:['Cân nặng thực tế (kg)','Actual weight (kg)'],sex:['Giới','Sex'],male:['Nam','Male'],female:['Nữ','Female'],
+ scr:['Creatinin huyết thanh','Serum creatinine'],unit:['Đơn vị creatinin','Creatinine unit'],dial:['Lọc máu','Dialysis'],noDial:['Không lọc máu','None'],hd:['Thẩm tách máu (HD)','Haemodialysis (HD)'],capd:['Lọc màng bụng liên tục (CAPD)','CAPD'],
+ cp:['Chức năng gan','Liver function'],noLiver:['Không suy gan','No hepatic impairment'],ind:['Chỉ định','Indication'],
+ round:['Làm tròn creatinin tối thiểu 0,8 mg/dL (tùy chọn, mặc định tắt)','Floor creatinine at 0.8 mg/dL (optional, off by default)'],
+ crclLbl:['Độ thanh thải creatinin (Cockcroft–Gault, cân nặng thực tế)','Creatinine clearance (Cockcroft–Gault, actual weight)'],
+ doseNote:['Không có hệ số quy đổi liều tương đương giữa ba thuốc. Công cụ chỉ hỗ trợ thẩm định theo nhãn FDA; không thay thế đánh giá lâm sàng.','There is no dose-equivalence factor among the three drugs. The tool only supports label-based review; it does not replace clinical judgment.'],
+ s_ok:['Phù hợp nhãn','Label-concordant'],s_warn:['Thận trọng','Caution'],s_avoid:['Tránh','Avoid'],s_contra:['Chống chỉ định','Contraindicated'],
+ prefer:['Ưu tiên','Prefer'],alt:['Thay thế','Alternative'],avoid:['Tránh','Avoid'],basis:['Cơ sở','Basis'],
+ qn:['Câu','Question'],right:['Đúng.','Correct.'],wrong:['Chưa đúng.','Incorrect.'],next:['Câu tiếp','Next'],finish:['Xem điểm','See score'],score:['Điểm','Score'],again:['Làm lại','Retry'],
+ notes:['Ghi chú','Notes'],glossTitle:['Chú giải từ viết tắt','Abbreviations'],abbr:['Viết tắt','Abbreviation'],full:['Tên đầy đủ','Full name'],meaning:['Ý nghĩa','Meaning'],refsTitle:['Tài liệu tham khảo','References']
+};
+const TABS=[
+ {k:'table',i:'table',l:['Bảng chi tiết','Detailed table']},
+ {k:'matrix',i:'matrix',l:['Tổng quan nhanh','Quick matrix']},
+ {k:'dose',i:'calc',l:['Công cụ tính liều','Dose tool']},
+ {k:'cases',i:'case',l:['Tình huống lâm sàng','Clinical scenarios']},
+ {k:'quiz',i:'quiz',l:['Trắc nghiệm','Quiz']}
+];
+const BANDS=[
+ {k:'gen',l:['Thông tin chung','General']},
+ {k:'pk',l:['Dược động học','Pharmacokinetics']},
+ {k:'ind',l:['Chỉ định theo nhãn FDA','FDA-labelled indications']},
+ {k:'dose',l:['Liều và cách dùng','Dosing and administration']},
+ {k:'adj',l:['Hiệu chỉnh liều','Dose adjustment']},
+ {k:'safe',l:['An toàn','Safety']},
+ {k:'ddi',l:['Tương tác thuốc','Drug interactions']},
+ {k:'spec',l:['Phổ kháng khuẩn theo nhãn','Labelled spectrum']}
+];
+/* row: [band, [vi,en], cip[vi,en,refs], lev[...], mox[...]] */
+const RAW=[
+['gen',['Nhóm và thế hệ','Class and generation'],
+ ['Fluoroquinolone; thường xếp thế hệ 2 (phân loại quy ước, không do nhãn quy định).','Fluoroquinolone; conventionally grouped as generation 2 (convention, not set by the label).',''],
+ ['Fluoroquinolone; thường xếp thế hệ 3, gọi là “fluoroquinolone hô hấp”. Là đồng phân L của ofloxacin.','Fluoroquinolone; conventionally generation 3, termed a “respiratory fluoroquinolone”. It is the L-isomer of ofloxacin.','2'],
+ ['Fluoroquinolone; thường xếp thế hệ 4 (phân loại quy ước, không do nhãn quy định).','Fluoroquinolone; conventionally grouped as generation 4 (convention, not set by the label).','']],
+['gen',['Cơ chế tác dụng','Mechanism of action'],
+ ['Ức chế topoisomerase II (DNA gyrase) và topoisomerase IV; diệt khuẩn.','Inhibits topoisomerase II (DNA gyrase) and topoisomerase IV; bactericidal.','1'],
+ ['Ức chế topoisomerase IV và DNA gyrase.','Inhibits topoisomerase IV and DNA gyrase.','2'],
+ ['Ức chế topoisomerase II (DNA gyrase) và topoisomerase IV; diệt khuẩn.','Inhibits topoisomerase II (DNA gyrase) and topoisomerase IV; bactericidal.','3']],
+['gen',['Dạng bào chế theo nhãn FDA','FDA-labelled dosage forms'],
+ ['Viên 250 mg, 500 mg; hỗn dịch uống 5% và 10%. Có dạng tiêm truyền tĩnh mạch (IV) riêng.','Tablets 250 mg, 500 mg; oral suspension 5% and 10%. A separate IV formulation exists.','1'],
+ ['Viên 250 mg, 500 mg, 750 mg (nhãn Levaquin; thương hiệu này đã ngừng bán tại Mỹ).','Tablets 250 mg, 500 mg, 750 mg (Levaquin label; the brand is discontinued in the US).','2'],
+ ['Viên 400 mg; dịch truyền 400 mg/250 mL.','Tablets 400 mg; infusion 400 mg/250 mL.','3']],
+['pk',['Sinh khả dụng đường uống','Oral bioavailability'],
+ ['Khoảng 70%, không mất đáng kể do chuyển hóa lần đầu.','About 70%, with no substantial first-pass loss.','1'],
+ ['Khoảng 99%; đường uống và IV có thể thay thế cho nhau.','About 99%; oral and IV routes are interchangeable.','2'],
+ ['Khoảng 90%.','About 90%.','3']],
+['pk',['Ảnh hưởng của thức ăn','Food effect'],
+ ['Thức ăn làm chậm hấp thu (Tmax gần 2 giờ), tổng mức hấp thu không đổi đáng kể. Tránh dùng riêng với sữa hoặc nước ép tăng cường canxi.','Food delays absorption (Tmax near 2 h) without a substantial change in total absorption. Avoid taking with dairy or calcium-fortified juice alone.','1'],
+ ['Thức ăn kéo dài Tmax khoảng 1 giờ và giảm Cmax khoảng 14% (viên). Dùng được bất kể bữa ăn.','Food prolongs Tmax by about 1 h and lowers Cmax by about 14% (tablet). May be taken without regard to meals.','2'],
+ ['Bữa nhiều chất béo hoặc sữa chua không ảnh hưởng hấp thu. Dùng được cùng hoặc không cùng thức ăn.','A high-fat meal or yogurt does not affect absorption. May be taken with or without food.','3']],
+['pk',['Tmax','Tmax'],
+ ['1–2 giờ.','1–2 h.','1'],['Thường 1–2 giờ.','Usually 1–2 h.','2'],
+ ['Khoảng 1 giờ (0,9 giờ trong nghiên cứu tương tác canxi khi dùng đơn độc).','About 1 h (0.9 h alone in the calcium interaction study).','3']],
+['pk',['Thời gian bán thải (t½)','Elimination half-life (t½)'],
+ ['Khoảng 4 giờ ở người chức năng thận bình thường.','About 4 h with normal renal function.','1'],
+ ['Khoảng 6–8 giờ; kéo dài còn 27 giờ khi CrCl 20–49 và 35 giờ khi CrCl dưới 20 mL/phút.','About 6–8 h; prolonged to 27 h at CrCl 20–49 and 35 h at CrCl below 20 mL/min.','2'],
+ ['Khoảng 12 ± 1,3 giờ; đạt trạng thái ổn định sau ít nhất 3 ngày.','About 12 ± 1.3 h; steady state after at least 3 days.','3']],
+['pk',['Gắn protein huyết tương','Plasma protein binding'],
+ ['20–40%.','20–40%.','1'],['24–38%, chủ yếu gắn albumin.','24–38%, mainly to albumin.','2'],['30–50%.','30–50%.','3']],
+['pk',['Cmax và AUC điển hình','Typical Cmax and AUC'],
+ ['500 mg liều đơn: Cmax 2,4 mcg/mL; AUC 11,6 mcg·giờ/mL.','500 mg single dose: Cmax 2.4 mcg/mL; AUC 11.6 mcg·h/mL.','1'],
+ ['500 mg mỗi 24 giờ (đa liều): Cmax 5,7; AUC 47,5. 750 mg: Cmax 8,6; AUC 90,7.','500 mg every 24 h (multiple dose): Cmax 5.7; AUC 47.5. 750 mg: Cmax 8.6; AUC 90.7.','2'],
+ ['400 mg mỗi 24 giờ (đa liều): Cmax 4,5 mg/L; AUC 48 mg·giờ/L.','400 mg every 24 h (multiple dose): Cmax 4.5 mg/L; AUC 48 mg·h/L.','3']],
+['pk',['Phân bố mô','Tissue distribution'],
+ ['Nồng độ mô thường cao hơn huyết thanh (đặc biệt tuyến tiền liệt). Dịch não tủy thường dưới 10% nồng độ đỉnh huyết thanh.','Tissue levels often exceed serum (notably prostate). CSF levels are generally below 10% of peak serum.','1'],
+ ['Vd 74–112 L. Nồng độ mô phổi cao gấp 2–5 lần huyết tương; tỷ lệ AUC da/huyết tương khoảng 2.','Vd 74–112 L. Lung tissue levels are 2–5 times plasma; skin/plasma AUC ratio about 2.','2'],
+ ['Vd 1,7–2,7 L/kg. Đại thực bào phế nang gấp 21,2 lần huyết tương; dịch lót biểu mô phế nang (ELF) gấp 8,7 lần; mô dưới da và cơ gấp 0,4 lần (phần tự do).','Vd 1.7–2.7 L/kg. Alveolar macrophages 21.2 times plasma; epithelial lining fluid (ELF) 8.7 times; subcutaneous tissue and muscle 0.4 times (free fraction).','3']],
+['pk',['Chuyển hóa','Metabolism'],
+ ['Bốn chất chuyển hóa trong nước tiểu (khoảng 15% liều), hoạt tính kém hơn. Ức chế CYP1A2.','Four urinary metabolites (about 15% of dose), less active. Inhibits CYP1A2.','1'],
+ ['Chuyển hóa hạn chế: dưới 5% liều thải qua nước tiểu dưới dạng desmethyl và N-oxide, hầu như không có hoạt tính.','Limited metabolism: under 5% of the dose appears in urine as desmethyl and N-oxide metabolites with little activity.','2'],
+ ['Khoảng 52% liều được liên hợp glucuronid và sulfat; không qua CYP, không ức chế CYP3A4, 2D6, 2C9, 2C19 và 1A2. Chất chuyển hóa M1 (sulfat) khoảng 38%, thải qua phân; M2 (glucuronid) khoảng 14%, thải qua nước tiểu.','About 52% of the dose is glucuronide and sulfate conjugated; no CYP involvement and no inhibition of CYP3A4, 2D6, 2C9, 2C19 or 1A2. M1 (sulfate) about 38%, faecal; M2 (glucuronide) about 14%, urinary.','3']],
+['pk',['Thải trừ','Elimination'],
+ ['Khoảng 40–50% liều uống thải nguyên dạng qua nước tiểu; 20–35% qua phân trong 5 ngày. Độ thanh thải thận khoảng 300 mL/phút, vượt mức lọc, nên có bài tiết ở ống thận.','About 40–50% of an oral dose is excreted unchanged in urine; 20–35% in faeces over 5 days. Renal clearance is about 300 mL/min, above GFR, indicating tubular secretion.','1'],
+ ['Khoảng 87% liều thải nguyên dạng qua nước tiểu trong 48 giờ; dưới 4% qua phân.','About 87% of the dose is excreted unchanged in urine within 48 h; under 4% in faeces.','2'],
+ ['Khoảng 45% thải nguyên dạng (khoảng 20% qua nước tiểu, 25% qua phân). Độ thanh thải thận 2,6 L/giờ.','About 45% excreted unchanged (about 20% urine, 25% faeces). Renal clearance 2.6 L/h.','3']],
+['ind',['Hô hấp','Respiratory'],
+ ['Nhiễm khuẩn hô hấp dưới do vi khuẩn Gram âm, H. influenzae, S. pneumoniae; nhãn nêu không phải thuốc đầu tay cho viêm phổi do S. pneumoniae. ABECB và viêm xoang chỉ khi không có lựa chọn khác.','Lower respiratory tract infections due to Gram-negative bacilli, H. influenzae and S. pneumoniae; the label states it is not a first-choice drug for S. pneumoniae pneumonia. ABECB and sinusitis only if no alternative exists.','1'],
+ ['Viêm phổi bệnh viện; viêm phổi mắc phải cộng đồng (CAP) gồm cả MDRSP; ABECB và viêm xoang cấp chỉ khi không có lựa chọn khác.','Nosocomial pneumonia; community-acquired pneumonia (CAP) including MDRSP; ABECB and acute sinusitis only if no alternative exists.','2'],
+ ['CAP (gồm MDRSP); viêm xoang cấp và ABECB chỉ khi không có lựa chọn khác.','CAP (including MDRSP); acute sinusitis and ABECB only if no alternative exists.','3']],
+['ind',['Tiết niệu và tuyến tiền liệt','Urinary tract and prostate'],
+ ['UTI ở người lớn; viêm bàng quang không biến chứng (chỉ khi không có lựa chọn khác); viêm tuyến tiền liệt mạn do vi khuẩn. Trẻ 1–17 tuổi: UTI phức tạp và viêm bể thận.','UTI in adults; acute uncomplicated cystitis (only if no alternative); chronic bacterial prostatitis. Children 1–17 years: complicated UTI and pyelonephritis.','1'],
+ ['UTI phức tạp, viêm bể thận cấp, UTI không biến chứng (chỉ khi không có lựa chọn khác), viêm tuyến tiền liệt mạn do vi khuẩn.','Complicated UTI, acute pyelonephritis, uncomplicated UTI (only if no alternative), chronic bacterial prostatitis.','2'],
+ ['Nhãn không có chỉ định UTI hay viêm tuyến tiền liệt.','The label has no UTI or prostatitis indication.','3']],
+['ind',['Da, mô mềm, xương khớp','Skin, soft tissue, bone and joint'],
+ ['Nhiễm khuẩn da và mô mềm; nhiễm khuẩn xương khớp (Enterobacter, Serratia, P. aeruginosa).','Skin and skin structure infections; bone and joint infections (Enterobacter, Serratia, P. aeruginosa).','1'],
+ ['Nhiễm khuẩn da và mô mềm phức tạp và không biến chứng. Không có chỉ định xương khớp.','Complicated and uncomplicated SSSI. No bone and joint indication.','2'],
+ ['Nhiễm khuẩn da và mô mềm không biến chứng và phức tạp. Không có chỉ định xương khớp.','Uncomplicated and complicated SSSI. No bone and joint indication.','3']],
+['ind',['Ổ bụng','Intra-abdominal'],
+ ['Nhiễm khuẩn ổ bụng phức tạp (cIAI), phối hợp metronidazol.','Complicated intra-abdominal infection (cIAI), in combination with metronidazole.','1'],
+ ['Nhãn không có chỉ định cIAI.','The label has no cIAI indication.','2'],
+ ['cIAI đơn trị liệu, kể cả nhiễm đa vi khuẩn và áp xe (có B. fragilis).','cIAI as monotherapy, including polymicrobial infection and abscess (with B. fragilis).','3']],
+['ind',['Chỉ định khác và dân số nhi','Other indications and paediatrics'],
+ ['Tiêu chảy nhiễm khuẩn, thương hàn, lậu không biến chứng, than hô hấp sau phơi nhiễm, dịch hạch. Trẻ từ sơ sinh đến 17 tuổi: than và dịch hạch.','Infectious diarrhoea, typhoid fever, uncomplicated gonorrhoea, post-exposure inhalational anthrax, plague. Children from birth to 17 years: anthrax and plague.','1'],
+ ['Than hô hấp sau phơi nhiễm và dịch hạch. Trẻ từ 6 tháng tuổi (viên chỉ cho trẻ từ 30 kg).','Post-exposure inhalational anthrax and plague. Children from 6 months (tablets only for 30 kg or more).','2'],
+ ['Dịch hạch. Hiệu quả ở bệnh nhi chưa được xác lập.','Plague. Effectiveness in paediatric patients is not established.','3']],
+['dose',['Liều người lớn, chức năng thận bình thường','Adult dose, normal renal function'],
+ ['250–750 mg mỗi 12 giờ tùy chỉ định.','250–750 mg every 12 h depending on indication.','1'],
+ ['250, 500 hoặc 750 mg mỗi 24 giờ tùy chỉ định.','250, 500 or 750 mg every 24 h depending on indication.','2'],
+ ['400 mg mỗi 24 giờ cho mọi chỉ định.','400 mg every 24 h for all indications.','3']],
+['dose',['Ví dụ theo chỉ định (người lớn)','Examples by indication (adults)'],
+ ['UTI 250–500 mg, 7–14 ngày. Viêm bàng quang không biến chứng 250 mg, 3 ngày. Hô hấp dưới và da 500–750 mg, 7–14 ngày. Xương khớp 500–750 mg, 4–8 tuần. Tuyến tiền liệt mạn 500 mg, 28 ngày. Lậu 250 mg liều đơn.','UTI 250–500 mg, 7–14 days. Uncomplicated cystitis 250 mg, 3 days. Lower respiratory and skin 500–750 mg, 7–14 days. Bone and joint 500–750 mg, 4–8 weeks. Chronic prostatitis 500 mg, 28 days. Gonorrhoea 250 mg single dose.','1'],
+ ['CAP 500 mg trong 7–14 ngày hoặc 750 mg trong 5 ngày. Viêm phổi bệnh viện 750 mg, 7–14 ngày. UTI phức tạp hoặc viêm bể thận 750 mg, 5 ngày. Tuyến tiền liệt mạn 500 mg, 28 ngày. Viêm xoang 750 mg 5 ngày hoặc 500 mg 10–14 ngày.','CAP 500 mg for 7–14 days or 750 mg for 5 days. Nosocomial pneumonia 750 mg, 7–14 days. Complicated UTI or pyelonephritis 750 mg, 5 days. Chronic prostatitis 500 mg, 28 days. Sinusitis 750 mg for 5 days or 500 mg for 10–14 days.','2'],
+ ['CAP 7–14 ngày. SSSI không biến chứng 7 ngày; SSSI phức tạp 7–21 ngày. cIAI 5–14 ngày. Viêm xoang 10 ngày. ABECB 5 ngày. Dịch hạch 10–14 ngày.','CAP 7–14 days. Uncomplicated SSSI 7 days; complicated SSSI 7–21 days. cIAI 5–14 days. Sinusitis 10 days. ABECB 5 days. Plague 10–14 days.','3']],
+['dose',['Chuyển IV sang đường uống','IV-to-oral switch'],
+ ['Tương đương AUC: 500 mg uống mỗi 12 giờ tương đương 400 mg IV mỗi 12 giờ; 750 mg uống mỗi 12 giờ tương đương 400 mg IV mỗi 8 giờ.','AUC-equivalent: 500 mg oral every 12 h equals 400 mg IV every 12 h; 750 mg oral every 12 h equals 400 mg IV every 8 h.','1'],
+ ['Cùng liều mg giữa IV và uống; hai đường dùng được xem là thay thế cho nhau.','Same mg dose IV and oral; the two routes are considered interchangeable.','2'],
+ ['Không cần chỉnh liều khi chuyển IV sang uống.','No dose adjustment when switching from IV to oral.','3']],
+['dose',['Khoảng cách với cation hóa trị đa (antacid, sắt, kẽm, sucralfat)','Spacing from multivalent cations (antacids, iron, zinc, sucralfate)'],
+ ['Uống trước 2 giờ hoặc sau 6 giờ.','Take 2 h before or 6 h after.','1'],
+ ['Uống trước 2 giờ hoặc sau 2 giờ.','Take 2 h before or 2 h after.','2'],
+ ['Uống trước 4 giờ hoặc sau 8 giờ.','Take 4 h before or 8 h after.','3']],
+['adj',['Suy thận','Renal impairment'],
+ ['CrCl lớn hơn 50: liều thường. CrCl 30–50: 250–500 mg mỗi 12 giờ. CrCl 5–29: 250–500 mg mỗi 18 giờ. Lọc máu: 250–500 mg mỗi 24 giờ, dùng sau lọc. Nhiễm khuẩn nặng kèm suy thận nặng có thể dùng liều đơn 750 mg theo các khoảng cách trên.','CrCl above 50: usual dose. CrCl 30–50: 250–500 mg every 12 h. CrCl 5–29: 250–500 mg every 18 h. Dialysis: 250–500 mg every 24 h, after dialysis. Severe infection with severe renal impairment may use a 750 mg unit dose at these intervals.','1'],
+ ['CrCl lớn hơn hoặc bằng 50: liều thường. Với phác đồ 750 mg: CrCl 20–49 dùng 750 mg mỗi 48 giờ; CrCl 10–19 và lọc máu dùng 750 mg liều đầu rồi 500 mg mỗi 48 giờ. Với phác đồ 500 mg: CrCl 20–49 dùng 500 mg liều đầu rồi 250 mg mỗi 24 giờ; CrCl 10–19 và lọc máu dùng 500 mg liều đầu rồi 250 mg mỗi 48 giờ. Với phác đồ 250 mg: CrCl 20–49 không chỉnh; CrCl 10–19 dùng 250 mg mỗi 48 giờ (UTI không biến chứng không cần chỉnh).','CrCl 50 or above: usual dose. For the 750 mg regimen: CrCl 20–49 give 750 mg every 48 h; CrCl 10–19 and dialysis give 750 mg first, then 500 mg every 48 h. For the 500 mg regimen: CrCl 20–49 give 500 mg first, then 250 mg every 24 h; CrCl 10–19 and dialysis give 500 mg first, then 250 mg every 48 h. For the 250 mg regimen: CrCl 20–49 no adjustment; CrCl 10–19 give 250 mg every 48 h (uncomplicated UTI needs no adjustment).','2'],
+ ['Không cần chỉnh liều ở mọi mức suy thận, kể cả lọc máu và CAPD. Lưu ý chất chuyển hóa M2 tăng 2,8 đến 7,5 lần (không hoạt tính; ý nghĩa lâm sàng chưa được nghiên cứu).','No dose adjustment at any degree of renal impairment, including haemodialysis and CAPD. Note the inactive metabolite M2 rises 2.8- to 7.5-fold (clinical implication not studied).','3']],
+['adj',['Lọc máu','Dialysis'],
+ ['Dưới 10% thuốc được loại bỏ bằng thẩm tách máu hoặc lọc màng bụng. Dùng thuốc sau lọc.','Under 10% of the drug is removed by haemodialysis or peritoneal dialysis. Dose after dialysis.','1'],
+ ['HD và CAPD không loại bỏ hiệu quả; không cần liều bổ sung sau lọc.','HD and CAPD do not remove it effectively; no supplemental dose is needed after dialysis.','2'],
+ ['HD loại bỏ khoảng 9% và CAPD khoảng 3% liều; không cần chỉnh liều.','HD removes about 9% and CAPD about 3% of the dose; no adjustment needed.','3']],
+['adj',['Suy gan','Hepatic impairment'],
+ ['Xơ gan ổn định: dược động học không đổi đáng kể. Suy gan cấp chưa được nghiên cứu.','Stable cirrhosis: no significant pharmacokinetic change. Acute hepatic insufficiency has not been studied.','1'],
+ ['Chưa nghiên cứu; do chuyển hóa hạn chế, dược động học không được dự đoán là thay đổi.','Not studied; because metabolism is limited, pharmacokinetics are not expected to change.','2'],
+ ['Không chỉnh liều ở Child-Pugh A, B, C nhưng thận trọng vì nguy cơ kéo dài QT; theo dõi ECG ở bệnh nhân xơ gan. AUC chất chuyển hóa M1 tăng 3,9 đến 5,7 lần ở Child-Pugh A–B.','No dose adjustment in Child-Pugh A, B or C but use caution because of QT prolongation; monitor ECG in cirrhosis. M1 AUC rises 3.9- to 5.7-fold in Child-Pugh A–B.','3']],
+['adj',['Người cao tuổi','Elderly'],
+ ['AUC tăng khoảng 30% do giảm thanh thải thận; không chỉnh liều theo tuổi nếu chức năng thận bình thường.','AUC about 30% higher due to reduced renal clearance; no age-based adjustment if renal function is normal.','1'],
+ ['Không chỉnh liều theo tuổi đơn thuần; chỉnh theo CrCl. Ca tử vong do độc gan phần lớn ở người từ 65 tuổi.','No adjustment for age alone; adjust by CrCl. Most fatal hepatotoxicity reports were in patients aged 65 or older.','2'],
+ ['Không thay đổi dược động học theo tuổi. Người cao tuổi nhạy cảm hơn với kéo dài QT (đặc biệt khi truyền IV).','No age-related pharmacokinetic change. Older patients may be more susceptible to QT prolongation (especially with IV use).','3']],
+['safe',['Cảnh báo đóng khung (boxed warning)','Boxed warning'],
+ ['Viêm gân và đứt gân, bệnh thần kinh ngoại biên, tác dụng trên thần kinh trung ương, làm nặng nhược cơ. Chỉ dùng khi không có lựa chọn khác trong ABECB, viêm bàng quang không biến chứng và viêm xoang cấp.','Tendinitis and tendon rupture, peripheral neuropathy, central nervous system effects, exacerbation of myasthenia gravis. Reserve for ABECB, uncomplicated cystitis and acute sinusitis only when no alternative exists.','1,4'],
+ ['Cùng bốn nhóm biến cố. Chỉ dùng khi không có lựa chọn khác trong UTI không biến chứng, ABECB và viêm xoang cấp.','The same four reaction groups. Reserve for uncomplicated UTI, ABECB and acute sinusitis only when no alternative exists.','2,4'],
+ ['Cùng bốn nhóm biến cố. Chỉ dùng khi không có lựa chọn khác trong viêm xoang cấp và ABECB.','The same four reaction groups. Reserve for acute sinusitis and ABECB only when no alternative exists.','3,4']],
+['safe',['Nguy cơ gân','Tendon risk'],
+ ['Nguy cơ tăng ở người trên 60 tuổi, dùng corticosteroid, ghép thận, tim hoặc phổi. Có thể xảy ra đến vài tháng sau ngừng thuốc.','Risk is higher in patients over 60, on corticosteroids, or with kidney, heart or lung transplants. May occur up to several months after stopping.','1'],
+ ['Cùng các yếu tố nguy cơ; tránh khi có tiền sử rối loạn gân.','The same risk factors; avoid with a history of tendon disorders.','2'],
+ ['Cùng các yếu tố nguy cơ; tránh khi có tiền sử rối loạn gân.','The same risk factors; avoid with a history of tendon disorders.','3']],
+['safe',['Kéo dài QT','QT prolongation'],
+ ['Tránh khi QT kéo dài đã biết, hạ kali hoặc magnesi máu chưa điều chỉnh, thuốc chống loạn nhịp nhóm IA hoặc III, thuốc chống trầm cảm ba vòng, macrolid, thuốc chống loạn thần. Nhãn không nêu số đo ΔQTc.','Avoid with known QT prolongation, uncorrected hypokalaemia or hypomagnesaemia, class IA or III antiarrhythmics, tricyclic antidepressants, macrolides and antipsychotics. The label gives no ΔQTc figure.','1'],
+ ['Tránh khi QT kéo dài đã biết, hạ kali máu chưa điều chỉnh, thuốc chống loạn nhịp nhóm IA hoặc III. Nhãn không nêu số đo ΔQTc.','Avoid with known QT prolongation, uncorrected hypokalaemia, class IA or III antiarrhythmics. The label gives no ΔQTc figure.','2'],
+ ['ΔQTc trung bình: +6 ± 26 ms (uống, n = 787); +10 ± 22 ms ngày 1 và +7 ± 24 ms ngày 3 (IV). Tránh trong các tình huống như trên; theo dõi ECG ở xơ gan. Bệnh nhi (thử nghiệm cIAI): QT kéo dài 9,3%.','Mean ΔQTc: +6 ± 26 ms (oral, n = 787); +10 ± 22 ms on day 1 and +7 ± 24 ms on day 3 (IV). Avoid in the same situations; monitor ECG in cirrhosis. Paediatric cIAI trial: QT prolongation 9.3%.','3']],
+['safe',['Rối loạn đường huyết','Blood glucose disturbances'],
+ ['Hạ đường huyết nặng, kể cả tử vong, khi dùng cùng sulfonylure; theo dõi đường huyết.','Severe hypoglycaemia, including fatal cases, with sulfonylureas; monitor blood glucose.','1'],
+ ['Cảnh báo riêng; hạ đường huyết dẫn đến hôn mê hoặc tử vong; theo dõi đường huyết ở người đái tháo đường.','Dedicated warning; hypoglycaemia leading to coma or death; monitor glucose in diabetes.','2'],
+ ['Cảnh báo riêng; chủ yếu ở người cao tuổi đái tháo đường dùng sulfonylure hoặc insulin.','Dedicated warning; mainly in elderly diabetics on sulfonylureas or insulin.','3']],
+['safe',['Phình và bóc tách động mạch chủ','Aortic aneurysm and dissection'],
+ ['Cảnh báo nhóm fluoroquinolone từ FDA (12/2018). Phần nhãn tải về (sửa đổi 9/2016) chưa có mục này; cần đối chiếu nhãn hiện hành.','Fluoroquinolone class warning from FDA (12/2018). The label text retrieved (revised 9/2016) does not yet contain this section; verify against the current label.','5'],
+ ['Mục 5.9 (từ 5/2019): chỉ dùng khi không có kháng sinh thay thế nếu đã có hoặc nguy cơ cao phình động mạch chủ.','Section 5.9 (since 5/2019): reserve for use only when no alternative exists in patients with or at risk of aortic aneurysm.','2,5'],
+ ['Mục 5.9 (nhãn 7/2025): chỉ dùng khi không có kháng sinh thay thế nếu đã có hoặc nguy cơ cao phình động mạch chủ.','Section 5.9 (label 7/2025): reserve for use only when no alternative exists in patients with or at risk of aortic aneurysm.','3,5']],
+['safe',['Độc gan','Hepatotoxicity'],
+ ['Hoại tử gan, suy gan cấp, ca tử vong; khởi phát 1–39 ngày; đa số ca tử vong ở người trên 55 tuổi.','Hepatic necrosis, acute liver failure and fatal cases; onset 1–39 days; most fatal cases were over 55 years of age.','1'],
+ ['Viêm gan nặng, thường trong 14 ngày (đa số trong 6 ngày); phần lớn ca tử vong ở người từ 65 tuổi.','Severe hepatitis, usually within 14 days (most within 6 days); most fatal cases were aged 65 or older.','2'],
+ ['Viêm gan (chủ yếu ứ mật), suy gan kể cả tử vong, hoại tử gan cấp được ghi nhận sau lưu hành.','Hepatitis (mainly cholestatic), hepatic failure including fatal cases and acute hepatic necrosis reported post-marketing.','3']],
+['safe',['Co giật và thần kinh trung ương','Seizures and CNS effects'],
+ ['Gây co giật hoặc hạ ngưỡng co giật; thận trọng ở người động kinh. Dùng cùng NSAID liều rất cao có thể gây co giật.','May cause seizures or lower the seizure threshold; caution in epilepsy. NSAIDs at very high doses may provoke convulsions.','1'],
+ ['Thận trọng ở người động kinh hoặc có yếu tố hạ ngưỡng co giật. SmPC kiểu châu Âu của levofloxacin còn chống chỉ định ở người động kinh.','Caution in epilepsy or other seizure risk factors. EU-style levofloxacin SmPCs additionally contraindicate use in epilepsy.','2,6'],
+ ['Thận trọng ở người có rối loạn thần kinh trung ương hoặc yếu tố hạ ngưỡng co giật.','Caution in patients with central nervous system disorders or other seizure risk factors.','3']],
+['safe',['Nhạy cảm ánh sáng','Photosensitivity'],
+ ['Cảnh báo phản ứng nhạy cảm ánh sáng mức vừa đến nặng.','Warning for moderate to severe phototoxicity reactions.','1'],
+ ['Cảnh báo phản ứng nhạy cảm ánh sáng mức vừa đến nặng.','Warning for moderate to severe phototoxicity reactions.','2'],
+ ['Có cảnh báo; nghiên cứu trên 32 người tình nguyện khỏe mạnh cho thấy liều đỏ ban tối thiểu không khác giả dược.','A warning exists; in 32 healthy volunteers the minimum erythema dose did not differ from placebo.','3']],
+['safe',['Chống chỉ định theo nhãn FDA','Contraindications on the FDA label'],
+ ['Quá mẫn với ciprofloxacin hoặc quinolon; dùng đồng thời tizanidin.','Hypersensitivity to ciprofloxacin or quinolones; concomitant tizanidine.','1'],
+ ['Quá mẫn với levofloxacin hoặc quinolon. SmPC kiểu châu Âu còn chống chỉ định: động kinh, tiền sử rối loạn gân do quinolon, trẻ em và thanh thiếu niên đang lớn, thai kỳ, cho con bú.','Hypersensitivity to levofloxacin or quinolones. EU-style SmPCs additionally contraindicate epilepsy, prior quinolone-related tendon disorder, children and growing adolescents, pregnancy and breastfeeding.','2,6'],
+ ['Quá mẫn với moxifloxacin hoặc quinolon.','Hypersensitivity to moxifloxacin or quinolones.','3']],
+['safe',['Thai kỳ và cho con bú','Pregnancy and lactation'],
+ ['Thai kỳ: chỉ dùng khi lợi ích vượt nguy cơ (nhãn dạng cũ, nhóm C). Thuốc có trong sữa mẹ.','Pregnancy: use only if benefit justifies risk (older-format label, category C). Excreted in human milk.','1'],
+ ['Dữ liệu công bố chưa ghi nhận nguy cơ dị tật. Cho con bú: có thể vắt và bỏ sữa trong thời gian dùng thuốc và 2 ngày sau liều cuối, hoặc không cho bú.','Published data have not identified a risk of major birth defects. Lactation: may pump and discard milk during treatment and for 2 days after the last dose, or avoid breastfeeding.','2'],
+ ['Dữ liệu động vật cho thấy có thể gây hại thai. Chưa rõ thuốc có vào sữa người hay không.','Animal data indicate possible fetal harm. It is unknown whether the drug enters human milk.','3']],
+['safe',['Tác dụng không mong muốn thường gặp (thử nghiệm lâm sàng)','Common adverse reactions (clinical trials)'],
+ ['Buồn nôn 2,5%, tiêu chảy 1,6%, men gan bất thường 1,3%, nôn 1%, phát ban 1%.','Nausea 2.5%, diarrhoea 1.6%, abnormal liver tests 1.3%, vomiting 1%, rash 1%.','1'],
+ ['Buồn nôn 7%, nhức đầu 6%, tiêu chảy 5%, mất ngủ 4%, táo bón 3%, chóng mặt 3%.','Nausea 7%, headache 6%, diarrhoea 5%, insomnia 4%, constipation 3%, dizziness 3%.','2'],
+ ['Buồn nôn 7%, tiêu chảy 6%, nhức đầu 4%, chóng mặt 3%.','Nausea 7%, diarrhoea 6%, headache 4%, dizziness 3%.','3']],
+['ddi',['Tương tác qua CYP và chất nền','CYP interactions and substrates'],
+ ['Ức chế CYP1A2: chống chỉ định tizanidin (Cmax tăng 7 lần, AUC tăng 10 lần); tránh theophyllin và duloxetin (AUC tăng 5 lần); thận trọng ropinirol, clozapin, caffein, sildenafil (tăng khoảng 2 lần).','Inhibits CYP1A2: tizanidine is contraindicated (Cmax 7-fold, AUC 10-fold); avoid theophylline and duloxetine (5-fold AUC); caution with ropinirole, clozapine, caffeine and sildenafil (about 2-fold).','1'],
+ ['Không ảnh hưởng đáng kể dược động học theophyllin, warfarin, cyclosporin, digoxin trong nghiên cứu người tình nguyện; vẫn nên theo dõi nồng độ theophyllin.','No significant effect on the pharmacokinetics of theophylline, warfarin, cyclosporine or digoxin in volunteer studies; theophylline levels should still be monitored.','2'],
+ ['Không qua CYP và không ức chế CYP; không ảnh hưởng đáng kể dược động học theophyllin, warfarin, digoxin, glyburid, thuốc tránh thai.','Not CYP-dependent and no CYP inhibition; no significant effect on theophylline, warfarin, digoxin, glyburide or oral contraceptive pharmacokinetics.','3']],
+['ddi',['Warfarin, thuốc hạ đường huyết, NSAID','Warfarin, antidiabetics, NSAIDs'],
+ ['Tăng tác dụng warfarin: theo dõi INR. Theo dõi đường huyết khi dùng thuốc uống hạ đường huyết. NSAID liều rất cao làm tăng nguy cơ co giật.','Enhanced warfarin effect: monitor INR. Monitor glucose with oral antidiabetics. NSAIDs at very high doses increase seizure risk.','1'],
+ ['Có báo cáo tăng tác dụng warfarin: theo dõi INR và chảy máu. Theo dõi đường huyết. NSAID làm tăng nguy cơ kích thích thần kinh trung ương và co giật.','Reports of enhanced warfarin effect: monitor INR and bleeding. Monitor glucose. NSAIDs raise the risk of CNS stimulation and seizures.','2'],
+ ['Có báo cáo tăng tác dụng warfarin: theo dõi INR. Theo dõi đường huyết. NSAID làm tăng nguy cơ kích thích thần kinh trung ương và co giật.','Reports of enhanced warfarin effect: monitor INR. Monitor glucose. NSAIDs raise the risk of CNS stimulation and seizures.','3']],
+['ddi',['Thuốc kéo dài QT và probenecid','QT-prolonging drugs and probenecid'],
+ ['Tránh dùng cùng thuốc kéo dài QT. Probenecid giảm độ thanh thải thận khoảng 50% và tăng nồng độ ciprofloxacin khoảng 50%.','Avoid with QT-prolonging drugs. Probenecid cuts renal clearance by about 50% and raises ciprofloxacin exposure by about 50%.','1'],
+ ['Tránh dùng cùng thuốc chống loạn nhịp nhóm IA hoặc III. Probenecid và cimetidin giảm độ thanh thải thận 35% và 24%; không cần chỉnh liều.','Avoid with class IA or III antiarrhythmics. Probenecid and cimetidine cut renal clearance by 35% and 24%; no dose adjustment required.','2'],
+ ['Tránh dùng cùng thuốc chống loạn nhịp nhóm IA hoặc III và thuốc kéo dài QT khác (cisaprid, erythromycin, thuốc chống loạn thần). Probenecid không thay đổi thải trừ qua thận.','Avoid with class IA or III antiarrhythmics and other QT-prolonging drugs (cisapride, erythromycin, antipsychotics). Probenecid does not change renal excretion.','3']],
+['spec',['Vi khuẩn Gram âm và Pseudomonas','Gram-negatives and Pseudomonas'],
+ ['Có P. aeruginosa, Enterobacterales, H. influenzae, S. typhi, N. gonorrhoeae và Y. pestis trong danh mục hoạt tính.','The activity list includes P. aeruginosa, Enterobacterales, H. influenzae, S. typhi, N. gonorrhoeae and Y. pestis.','1'],
+ ['Có P. aeruginosa và Enterobacterales; viêm phổi bệnh viện do Pseudomonas khuyến cáo phối hợp β-lactam kháng Pseudomonas.','Includes P. aeruginosa and Enterobacterales; for documented Pseudomonas nosocomial pneumonia the label recommends combination with an antipseudomonal β-lactam.','2'],
+ ['Có Enterobacterales, H. influenzae, M. catarrhalis; danh mục hoạt tính không có P. aeruginosa.','Includes Enterobacterales, H. influenzae and M. catarrhalis; P. aeruginosa is not in the activity list.','3']],
+['spec',['Gram dương, không điển hình và kỵ khí','Gram-positives, atypicals and anaerobes'],
+ ['MSSA, S. pyogenes, E. faecalis; S. pneumoniae có trong danh mục nhưng nhãn nêu không phải thuốc đầu tay. Không có vi khuẩn không điển hình hô hấp hay vi khuẩn kỵ khí trong danh mục (cIAI phải phối hợp metronidazol).','MSSA, S. pyogenes, E. faecalis; S. pneumoniae is listed but the label states it is not first choice. No respiratory atypicals or anaerobes in the list (cIAI requires metronidazole).','1'],
+ ['Gồm S. pneumoniae (kể cả MDRSP), MSSA, Legionella, Mycoplasma, Chlamydophila. Không có vi khuẩn kỵ khí trong danh mục.','Includes S. pneumoniae (including MDRSP), MSSA, Legionella, Mycoplasma and Chlamydophila. No anaerobes in the list.','2'],
+ ['Gồm S. pneumoniae (kể cả MDRSP; thành công 35/37 bệnh nhân, 95%), MSSA, Mycoplasma, Chlamydophila và kỵ khí (B. fragilis, B. thetaiotaomicron, C. perfringens, Peptostreptococcus).','Includes S. pneumoniae (including MDRSP; success in 35/37 patients, 95%), MSSA, Mycoplasma, Chlamydophila and anaerobes (B. fragilis, B. thetaiotaomicron, C. perfringens, Peptostreptococcus).','3']]
+];
+const ROWS=RAW.map(r=>({b:r[0],l:r[1],c:{cip:r[2],lev:r[3],mox:r[4]}}));
+
+const MATRIX=[
+ {l:['Hoạt tính kháng Pseudomonas theo nhãn','Labelled antipseudomonal activity'],c:{cip:['g','Có trong danh mục','Listed'],lev:['g','Có (phối hợp β-lactam khi viêm phổi bệnh viện)','Listed (combine with a β-lactam in nosocomial pneumonia)'],mox:['b','Không có trong danh mục','Not listed']}},
+ {l:['Phế cầu kháng đa thuốc (MDRSP)','Multidrug-resistant pneumococcus (MDRSP)'],c:{cip:['b','Không phải thuốc đầu tay cho phế cầu','Not first choice for pneumococcus'],lev:['g','Có chỉ định CAP gồm MDRSP','CAP indication includes MDRSP'],mox:['g','Có chỉ định CAP gồm MDRSP (95%)','CAP indication includes MDRSP (95%)']}},
+ {l:['Phủ kỵ khí, cIAI đơn trị','Anaerobic cover, cIAI monotherapy'],c:{cip:['w','Cần phối hợp metronidazol','Needs metronidazole'],lev:['n','Không có chỉ định cIAI','No cIAI indication'],mox:['g','Có chỉ định đơn trị','Monotherapy indication']}},
+ {l:['Chỉ định tiết niệu','Urinary indications'],c:{cip:['g','Có (kể cả viêm tuyến tiền liệt, trẻ em)','Yes (including prostatitis, children)'],lev:['g','Có','Yes'],mox:['b','Không có','None']}},
+ {l:['Sinh khả dụng đường uống','Oral bioavailability'],c:{cip:['w','Khoảng 70%','About 70%'],lev:['g','Khoảng 99%','About 99%'],mox:['g','Khoảng 90%','About 90%']}},
+ {l:['Số lần dùng mỗi ngày','Doses per day'],c:{cip:['w','Mỗi 12 giờ','Every 12 h'],lev:['g','Mỗi 24 giờ','Every 24 h'],mox:['g','Mỗi 24 giờ','Every 24 h']}},
+ {l:['Hiệu chỉnh theo thận','Renal adjustment'],c:{cip:['w','Khi CrCl 50 trở xuống','When CrCl is 50 or less'],lev:['w','Khi CrCl dưới 50','When CrCl is below 50'],mox:['g','Không cần','Not required']}},
+ {l:['Suy gan','Hepatic impairment'],c:{cip:['n','Xơ gan ổn định không đổi; suy gan cấp chưa nghiên cứu','Stable cirrhosis unchanged; acute failure not studied'],lev:['n','Chưa nghiên cứu','Not studied'],mox:['w','Không chỉnh liều nhưng theo dõi ECG','No adjustment but monitor ECG']}},
+ {l:['Dữ liệu QT trên nhãn','QT data on the label'],c:{cip:['w','Cảnh báo, không có số ΔQTc','Warning, no ΔQTc figure'],lev:['w','Cảnh báo, không có số ΔQTc','Warning, no ΔQTc figure'],mox:['b','Có số ΔQTc và yêu cầu theo dõi ECG ở xơ gan','ΔQTc given; ECG monitoring in cirrhosis']}},
+ {l:['Ức chế CYP1A2','CYP1A2 inhibition'],c:{cip:['b','Có: chống chỉ định tizanidin','Yes: tizanidine contraindicated'],lev:['g','Không ghi nhận','Not reported'],mox:['g','Không ức chế','No inhibition']}},
+ {l:['Khoảng cách với cation hóa trị đa','Spacing from multivalent cations'],c:{cip:['w','Trước 2 giờ hoặc sau 6 giờ','2 h before or 6 h after'],lev:['g','Trước hoặc sau 2 giờ','2 h before or after'],mox:['b','Trước 4 giờ hoặc sau 8 giờ','4 h before or 8 h after']}},
+ {l:['Ảnh hưởng thức ăn','Food effect'],c:{cip:['w','Làm chậm hấp thu; tránh sữa đơn độc','Delays absorption; avoid dairy alone'],lev:['g','Giảm nhẹ Cmax; dùng bất kể bữa ăn','Slight Cmax drop; take without regard to meals'],mox:['g','Không ảnh hưởng','No effect']}},
+ {l:['Dân số nhi','Paediatric use'],c:{cip:['w','Chỉ UTI phức tạp, than, dịch hạch','Only complicated UTI, anthrax, plague'],lev:['w','Chỉ than và dịch hạch (từ 6 tháng)','Only anthrax and plague (from 6 months)'],mox:['b','Chưa xác lập','Not established']}}
+];
+
+const IND=[
+ {k:'cap',l:['Viêm phổi mắc phải cộng đồng (CAP)','Community-acquired pneumonia (CAP)']},
+ {k:'nosoc',l:['Viêm phổi bệnh viện','Nosocomial pneumonia']},
+ {k:'utic',l:['UTI phức tạp hoặc viêm bể thận','Complicated UTI or pyelonephritis']},
+ {k:'utiu',l:['UTI hoặc viêm bàng quang không biến chứng','Uncomplicated UTI or cystitis']},
+ {k:'sssi',l:['Nhiễm khuẩn da và mô mềm phức tạp','Complicated skin and soft-tissue infection']},
+ {k:'ciai',l:['Nhiễm khuẩn ổ bụng phức tạp (cIAI)','Complicated intra-abdominal infection (cIAI)']},
+ {k:'prost',l:['Viêm tuyến tiền liệt mạn do vi khuẩn','Chronic bacterial prostatitis']},
+ {k:'bone',l:['Nhiễm khuẩn xương khớp','Bone and joint infection']},
+ {k:'abe',l:['Đợt cấp viêm phế quản mạn (ABECB)','Acute exacerbation of chronic bronchitis (ABECB)']},
+ {k:'abs',l:['Viêm xoang cấp do vi khuẩn','Acute bacterial sinusitis']}
+];
+const FLAGS=[
+ {k:'tiz',l:['Đang dùng tizanidin','Taking tizanidine']},
+ {k:'theo',l:['Đang dùng theophyllin','Taking theophylline']},
+ {k:'cyp',l:['Đang dùng cơ chất CYP1A2 khác (duloxetin, clozapin, ropinirol, caffein liều cao)','Taking other CYP1A2 substrates (duloxetine, clozapine, ropinirole, high-dose caffeine)']},
+ {k:'qt',l:['QT kéo dài đã biết, hạ kali hoặc magnesi chưa điều chỉnh, hoặc dùng thuốc chống loạn nhịp nhóm IA hoặc III','Known QT prolongation, uncorrected hypokalaemia or hypomagnesaemia, or class IA or III antiarrhythmic']},
+ {k:'dm',l:['Đang dùng thuốc hạ đường huyết hoặc insulin','Taking antidiabetic drugs or insulin']},
+ {k:'warf',l:['Đang dùng warfarin','Taking warfarin']},
+ {k:'cat',l:['Dùng antacid, sắt, kẽm, canxi hoặc sucralfat','Taking antacids, iron, zinc, calcium or sucralfate']},
+ {k:'ster',l:['Dùng corticosteroid hoặc ghép thận, tim, phổi','On corticosteroids or kidney, heart or lung transplant']},
+ {k:'mg',l:['Tiền sử nhược cơ','History of myasthenia gravis']},
+ {k:'epi',l:['Động kinh hoặc yếu tố hạ ngưỡng co giật','Epilepsy or other seizure risk factor']},
+ {k:'aneu',l:['Phình động mạch chủ hoặc nguy cơ cao','Aortic aneurysm or high risk']},
+ {k:'preg',l:['Mang thai hoặc cho con bú','Pregnant or breastfeeding']}
+];
+
+/* indication tables per drug */
+const IT={
+ cip:{
+  cap:{s:'warn',d:['500–750 mg mỗi 12 giờ, 7–14 ngày','500–750 mg every 12 h, 7–14 days'],n:[['Nhãn: không phải thuốc đầu tay cho viêm phổi do S. pneumoniae.','Label: not a first-choice drug for S. pneumoniae pneumonia.']]},
+  nosoc:{s:'warn',d:['500–750 mg mỗi 12 giờ, 7–14 ngày','500–750 mg every 12 h, 7–14 days'],n:[['Nhãn có chỉ định nhiễm khuẩn hô hấp dưới do vi khuẩn Gram âm, không có chỉ định riêng cho viêm phổi bệnh viện.','The label indicates lower respiratory tract infection by Gram-negatives, not nosocomial pneumonia specifically.']]},
+  utic:{s:'ok',d:['250–500 mg mỗi 12 giờ, 7–14 ngày','250–500 mg every 12 h, 7–14 days'],n:[]},
+  utiu:{s:'warn',d:['250 mg mỗi 12 giờ, 3 ngày','250 mg every 12 h, 3 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]},
+  sssi:{s:'ok',d:['500–750 mg mỗi 12 giờ, 7–14 ngày','500–750 mg every 12 h, 7–14 days'],n:[]},
+  ciai:{s:'ok',d:['500 mg mỗi 12 giờ, 7–14 ngày, phối hợp metronidazol','500 mg every 12 h, 7–14 days, with metronidazole'],n:[]},
+  prost:{s:'ok',d:['500 mg mỗi 12 giờ, 28 ngày','500 mg every 12 h, 28 days'],n:[]},
+  bone:{s:'ok',d:['500–750 mg mỗi 12 giờ, 4–8 tuần','500–750 mg every 12 h, 4–8 weeks'],n:[]},
+  abe:{s:'warn',d:['500–750 mg mỗi 12 giờ, 7–14 ngày','500–750 mg every 12 h, 7–14 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]},
+  abs:{s:'warn',d:['500 mg mỗi 12 giờ, 10 ngày','500 mg every 12 h, 10 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]}
+ },
+ lev:{
+  cap:{s:'ok',b:[500,750],dur:['500 mg: 7–14 ngày; 750 mg: 5 ngày','500 mg: 7–14 days; 750 mg: 5 days'],n:[['Phác đồ 750 mg trong 5 ngày không áp dụng cho MDRSP.','The 5-day 750 mg regimen excludes MDRSP.']]},
+  nosoc:{s:'ok',b:[750],dur:['7–14 ngày','7–14 days'],n:[['Nếu có Pseudomonas, phối hợp β-lactam kháng Pseudomonas.','If Pseudomonas is documented, combine with an antipseudomonal β-lactam.']]},
+  utic:{s:'ok',b:[750],dur:['5 ngày (hoặc 250 mg trong 10 ngày cho thể nhẹ đến vừa)','5 days (or 250 mg for 10 days in mild to moderate disease)'],n:[]},
+  utiu:{s:'warn',b:[250],dur:['3 ngày','3 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]},
+  sssi:{s:'ok',b:[750],dur:['7–14 ngày','7–14 days'],n:[]},
+  ciai:{s:'warn',b:null,n:[['Nhãn FDA không có chỉ định cIAI.','The FDA label has no cIAI indication.']]},
+  prost:{s:'ok',b:[500],dur:['28 ngày','28 days'],n:[]},
+  bone:{s:'warn',b:null,n:[['Nhãn FDA không có chỉ định nhiễm khuẩn xương khớp.','The FDA label has no bone and joint indication.']]},
+  abe:{s:'warn',b:[500],dur:['7 ngày','7 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]},
+  abs:{s:'warn',b:[750,500],dur:['750 mg: 5 ngày; 500 mg: 10–14 ngày','750 mg: 5 days; 500 mg: 10–14 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]}
+ },
+ mox:{
+  cap:{s:'ok',dur:['7–14 ngày','7–14 days'],n:[]},
+  nosoc:{s:'warn',n:[['Nhãn FDA không có chỉ định viêm phổi bệnh viện.','The FDA label has no nosocomial pneumonia indication.']]},
+  utic:{s:'warn',n:[['Nhãn FDA không có chỉ định UTI.','The FDA label has no UTI indication.']]},
+  utiu:{s:'warn',n:[['Nhãn FDA không có chỉ định UTI.','The FDA label has no UTI indication.']]},
+  sssi:{s:'ok',dur:['7–21 ngày','7–21 days'],n:[]},
+  ciai:{s:'ok',dur:['5–14 ngày','5–14 days'],n:[]},
+  prost:{s:'warn',n:[['Nhãn FDA không có chỉ định viêm tuyến tiền liệt.','The FDA label has no prostatitis indication.']]},
+  bone:{s:'warn',n:[['Nhãn FDA không có chỉ định nhiễm khuẩn xương khớp.','The FDA label has no bone and joint indication.']]},
+  abe:{s:'warn',dur:['5 ngày','5 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]},
+  abs:{s:'warn',dur:['10 ngày','10 days'],n:[['Chỉ dùng khi không có lựa chọn khác (cảnh báo đóng khung).','Reserve for when no alternative exists (boxed warning).']]}
+ }
+};
+const RANK={ok:0,warn:1,avoid:2,contra:3};
+function worse(a,b){return RANK[b]>RANK[a]?b:a}
+function levAdj(base,cl,dial){
+  /* returns [vi,en] adjusted regimen for one base dose (mg q24h) */
+  const hi=(cl<20)||dial!=='none';
+  if(cl>=50&&dial==='none')return [base+' mg mỗi 24 giờ',base+' mg every 24 h'];
+  if(base===750){
+    if(!hi)return ['750 mg mỗi 48 giờ','750 mg every 48 h'];
+    return ['750 mg liều đầu, sau đó 500 mg mỗi 48 giờ','750 mg first, then 500 mg every 48 h'];
+  }
+  if(base===500){
+    if(!hi)return ['500 mg liều đầu, sau đó 250 mg mỗi 24 giờ','500 mg first, then 250 mg every 24 h'];
+    return ['500 mg liều đầu, sau đó 250 mg mỗi 48 giờ','500 mg first, then 250 mg every 48 h'];
+  }
+  /* 250 */
+  if(!hi)return ['250 mg mỗi 24 giờ (không cần chỉnh)','250 mg every 24 h (no adjustment)'];
+  return ['250 mg mỗi 48 giờ (UTI không biến chứng không cần chỉnh)','250 mg every 48 h (uncomplicated UTI needs no adjustment)'];
+}
+function crclVal(p){
+  let s=Number(p.scr);
+  if(!(s>0)||!(p.age>=0)||!(p.wt>0))return null;
+  if(p.unit==='umol')s=s/88.4;
+  if(p.round)s=Math.max(s,0.8);
+  let v=((140-p.age)*p.wt)/(72*s);
+  if(p.sex==='F')v*=0.85;
+  return v<0?0:v;
+}
+function evalDose(k,p){
+  const cl=crclVal(p);
+  const notes=[];let status='ok';let dose=['',''];
+  if(p.age!==''&&p.age<18&&p.age!==null){
+    const st=k==='mox'?'avoid':'warn';
+    const t={cip:['Trẻ dưới 18 tuổi: nhãn chỉ nêu UTI phức tạp (1–17 tuổi), than và dịch hạch; công cụ không tính liều nhi.','Under 18: label covers only complicated UTI (1–17 years), anthrax and plague; the tool does not calculate paediatric doses.'],
+      lev:['Trẻ dưới 18 tuổi: nhãn chỉ nêu than và dịch hạch (từ 6 tháng); công cụ không tính liều nhi.','Under 18: label covers only anthrax and plague (from 6 months); the tool does not calculate paediatric doses.'],
+      mox:['Trẻ dưới 18 tuổi: hiệu quả chưa được xác lập; tránh.','Under 18: effectiveness not established; avoid.']}[k];
+    return {status:st,dose:['Không tính liều','No dose calculated'],notes:[t]};
+  }
+  if(cl===null)return {status:'warn',dose:['Nhập đủ tuổi, cân nặng, creatinin','Enter age, weight and creatinine'],notes:[]};
+  const it=IT[k][p.ind];
+  status=it.s;
+  it.n.forEach(n=>notes.push(n));
+  const renalCl=cl;
+  const dial=p.dial;
+  if(k==='cip'){
+    let d=it.d;
+    if(dial!=='none'){d=['250–500 mg mỗi 24 giờ, dùng sau lọc máu','250–500 mg every 24 h, after dialysis'];}
+    else if(renalCl>50){/* usual */}
+    else if(renalCl>=30){d=['250–500 mg mỗi 12 giờ','250–500 mg every 12 h'];}
+    else if(renalCl>=5){d=['250–500 mg mỗi 18 giờ','250–500 mg every 18 h'];}
+    else{d=['Nhãn không nêu cho CrCl dưới 5 mL/phút không lọc máu','Label gives no regimen for CrCl below 5 mL/min without dialysis'];status=worse(status,'warn');}
+    if(renalCl<=50||dial!=='none')notes.push(['Nhiễm khuẩn nặng kèm suy thận nặng: nhãn cho phép liều đơn 750 mg theo cùng khoảng cách; theo dõi sát.','Severe infection with severe renal impairment: label allows a 750 mg unit dose at the same intervals; monitor closely.']);
+    dose=d;
+    if(p.cp==='C'||p.cp==='B')notes.push(['Suy gan: chỉ có dữ liệu xơ gan ổn định (không đổi dược động học); suy gan cấp chưa nghiên cứu.','Hepatic impairment: data exist only for stable cirrhosis (no change); acute hepatic insufficiency not studied.']);
+    if(p.tiz){status='contra';notes.push(['Chống chỉ định dùng cùng tizanidin (Cmax tăng 7 lần, AUC tăng 10 lần).','Contraindicated with tizanidine (Cmax 7-fold, AUC 10-fold).']);}
+    if(p.theo){status=worse(status,'avoid');notes.push(['Tránh dùng cùng theophyllin; nếu bắt buộc, theo dõi nồng độ theophyllin.','Avoid with theophylline; if unavoidable, monitor theophylline levels.']);}
+    if(p.cyp){status=worse(status,'avoid');notes.push(['Ức chế CYP1A2: tránh duloxetin (AUC tăng 5 lần); theo dõi clozapin, ropinirol, caffein.','CYP1A2 inhibition: avoid duloxetine (5-fold AUC); monitor clozapine, ropinirole, caffeine.']);}
+    if(p.cat)notes.push(['Uống ciprofloxacin trước 2 giờ hoặc sau 6 giờ cation hóa trị đa.','Take ciprofloxacin 2 h before or 6 h after multivalent cations.']);
+  }
+  if(k==='lev'){
+    const b=it.b;
+    if(!b){dose=['Nhãn FDA không có chỉ định này','Not an FDA-labelled indication'];}
+    else{
+      let eff=cl,d1=[],d2=[];
+      const tag=(x)=>x.map(v=>levAdj(v,eff,dial));
+      const regs=tag(b);
+      dose=[regs.map((r,i)=>(b.length>1?('['+b[i]+' mg] '):'')+r[0]).join(' | '),regs.map((r,i)=>(b.length>1?('['+b[i]+' mg] '):'')+r[1]).join(' | ')];
+      if(it.dur)notes.push(['Thời gian dùng: '+it.dur[0],'Duration: '+it.dur[1]]);
+      if(dial!=='none')notes.push(['Lọc máu: không cần liều bổ sung sau lọc.','Dialysis: no supplemental dose is needed after dialysis.']);
+      if(dial==='none'&&eff<10)notes.push(['Nhãn không nêu riêng cho CrCl dưới 10 mL/phút không lọc máu; dùng cột CrCl 10–19 làm tham chiếu gần nhất.','The label has no separate column for CrCl below 10 mL/min without dialysis; the CrCl 10–19 column is the nearest reference.']);
+    }
+    if(p.cp!=='none')notes.push(['Suy gan: chưa nghiên cứu, không dự đoán thay đổi dược động học.','Hepatic impairment: not studied; no pharmacokinetic change expected.']);
+    if(p.theo)notes.push(['Không ảnh hưởng đáng kể dược động học theophyllin; vẫn theo dõi nồng độ theophyllin.','No significant pharmacokinetic effect on theophylline; still monitor theophylline levels.']);
+    if(p.tiz||p.cyp)notes.push(['Nhãn không ghi nhận ức chế CYP1A2 của levofloxacin.','The label does not report CYP1A2 inhibition by levofloxacin.']);
+    if(p.cat)notes.push(['Uống levofloxacin trước hoặc sau 2 giờ cation hóa trị đa.','Take levofloxacin 2 h before or after multivalent cations.']);
+    if(p.epi)notes.push(['SmPC kiểu châu Âu của levofloxacin chống chỉ định ở người động kinh.','EU-style levofloxacin SmPCs contraindicate use in epilepsy.']);
+  }
+  if(k==='mox'){
+    if(!it.dur){dose=['Nhãn FDA không có chỉ định này','Not an FDA-labelled indication'];}
+    else{dose=['400 mg mỗi 24 giờ, '+it.dur[0],'400 mg every 24 h, '+it.dur[1]];}
+    notes.push(['Không cần chỉnh liều theo chức năng thận, kể cả lọc máu và CAPD.','No renal dose adjustment, including haemodialysis and CAPD.']);
+    if(p.cp!=='none'){status=worse(status,'warn');notes.push(['Không chỉnh liều ở Child-Pugh A–C nhưng thận trọng (nguy cơ kéo dài QT); theo dõi ECG.','No adjustment in Child-Pugh A–C but use caution (QT prolongation risk); monitor ECG.']);}
+    if(p.cat)notes.push(['Uống moxifloxacin trước 4 giờ hoặc sau 8 giờ cation hóa trị đa.','Take moxifloxacin 4 h before or 8 h after multivalent cations.']);
+    if(p.theo||p.tiz||p.cyp)notes.push(['Không qua CYP và không ức chế CYP1A2 theo nhãn.','Not CYP-dependent and no CYP1A2 inhibition per the label.']);
+  }
+  /* class-wide */
+  if(p.qt){status=worse(status,'avoid');notes.push(['Nhãn khuyến cáo tránh khi QT kéo dài, hạ kali hoặc magnesi chưa điều chỉnh, hoặc dùng thuốc chống loạn nhịp nhóm IA hoặc III.','The label advises avoiding use with QT prolongation, uncorrected hypokalaemia or hypomagnesaemia, or class IA or III antiarrhythmics.']);}
+  if(p.mg){status=worse(status,'avoid');notes.push(['Tránh khi có tiền sử nhược cơ (cảnh báo đóng khung).','Avoid with a history of myasthenia gravis (boxed warning).']);}
+  if(p.epi){status=worse(status,'warn');notes.push(['Thận trọng ở người động kinh hoặc yếu tố hạ ngưỡng co giật.','Caution in epilepsy or other seizure risk factors.']);}
+  if(p.ster||p.age>60){status=worse(status,'warn');notes.push(['Tăng nguy cơ viêm gân và đứt gân (trên 60 tuổi, corticosteroid, ghép tạng).','Higher risk of tendinitis and tendon rupture (over 60, corticosteroids, transplant).']);}
+  if(p.aneu){status=worse(status,'warn');notes.push(['Phình động mạch chủ hoặc nguy cơ cao: chỉ dùng khi không có kháng sinh thay thế.','Aortic aneurysm or high risk: use only when no alternative exists.']);}
+  if(p.dm)notes.push(['Theo dõi đường huyết; nguy cơ hạ đường huyết nặng.','Monitor blood glucose; risk of severe hypoglycaemia.']);
+  if(p.warf)notes.push(['Theo dõi INR và chảy máu.','Monitor INR and bleeding.']);
+  if(p.preg){status=worse(status,'warn');notes.push(['Thai kỳ hoặc cho con bú: xem mục thai kỳ và cho con bú trong bảng chi tiết.','Pregnancy or lactation: see the pregnancy and lactation row in the detailed table.']);}
+  return {status,dose,notes};
+}
+
+const CASES=[
+ {t:['Viêm phổi mắc phải cộng đồng ở người có bệnh nền (COPD, đái tháo đường)','Community-acquired pneumonia in a patient with comorbidity (COPD, diabetes)'],
+  p:['Levofloxacin 750 mg mỗi 24 giờ hoặc moxifloxacin 400 mg mỗi 24 giờ khi lựa chọn fluoroquinolone là phù hợp.','Levofloxacin 750 mg every 24 h or moxifloxacin 400 mg every 24 h when a fluoroquinolone is appropriate.'],
+  a:['Phác đồ không dùng fluoroquinolone theo hướng dẫn điều trị (β-lactam phối hợp macrolid hoặc doxycyclin).','A non-fluoroquinolone regimen per guideline (β-lactam plus macrolide or doxycycline).'],
+  x:['Ciprofloxacin: nhãn nêu không phải thuốc đầu tay cho viêm phổi do S. pneumoniae.','Ciprofloxacin: the label states it is not first choice for S. pneumoniae pneumonia.'],
+  w:['Hướng dẫn ATS/IDSA 2019 đưa fluoroquinolone hô hấp vào lựa chọn cho CAP có bệnh đi kèm (nội dung khuyến cáo chưa được đọc lại trực tiếp trong phiên này). Cả levofloxacin và moxifloxacin đều có chỉ định CAP gồm MDRSP trên nhãn. Ở người đái tháo đường cần theo dõi đường huyết.','The 2019 ATS/IDSA guideline lists respiratory fluoroquinolones among options for CAP with comorbidity (the recommendation text was not re-read directly in this session). Both levofloxacin and moxifloxacin carry CAP indications including MDRSP on the label. Monitor glucose in diabetes.'],r:'1–3,7'},
+ {t:['UTI phức tạp hoặc viêm bể thận nghi do Gram âm kể cả Pseudomonas','Complicated UTI or pyelonephritis suspected from Gram-negatives including Pseudomonas'],
+  p:['Ciprofloxacin 250–500 mg mỗi 12 giờ hoặc levofloxacin 750 mg mỗi 24 giờ trong 5 ngày, theo kháng sinh đồ.','Ciprofloxacin 250–500 mg every 12 h or levofloxacin 750 mg every 24 h for 5 days, guided by susceptibility.'],
+  a:['Kháng sinh nhóm khác theo kháng sinh đồ khi nguy cơ biến cố fluoroquinolone cao.','Other classes guided by susceptibility when fluoroquinolone risk is high.'],
+  x:['Moxifloxacin: nhãn không có chỉ định UTI, chỉ khoảng 20% liều thải nguyên dạng qua nước tiểu.','Moxifloxacin: no UTI indication on the label and only about 20% of the dose is excreted unchanged in urine.'],
+  w:['Cả ciprofloxacin và levofloxacin có chỉ định UTI phức tạp và hoạt tính kháng P. aeruginosa trong nhãn. Hiệu chỉnh theo CrCl.','Both ciprofloxacin and levofloxacin carry complicated UTI indications and listed P. aeruginosa activity. Adjust for CrCl.'],r:'1,2,3'},
+ {t:['Suy thận nặng (CrCl 15 mL/phút), không lọc máu, cần fluoroquinolone','Severe renal impairment (CrCl 15 mL/min), not on dialysis, fluoroquinolone required'],
+  p:['Moxifloxacin 400 mg mỗi 24 giờ nếu chỉ định nằm trong nhãn (CAP, da, ổ bụng): không cần chỉnh liều.','Moxifloxacin 400 mg every 24 h if the indication is on the label (CAP, skin, intra-abdominal): no adjustment required.'],
+  a:['Levofloxacin theo bảng chỉnh liều (ví dụ 750 mg liều đầu rồi 500 mg mỗi 48 giờ ở CrCl 10–19); ciprofloxacin 250–500 mg mỗi 18 giờ.','Levofloxacin per the adjustment table (for example 750 mg first then 500 mg every 48 h at CrCl 10–19); ciprofloxacin 250–500 mg every 18 h.'],
+  x:['Không cần tránh thuốc nào chỉ vì thận; cần tránh dùng nguyên liều chuẩn của ciprofloxacin và levofloxacin.','No agent needs avoiding solely for renal reasons; avoid the unadjusted standard dose of ciprofloxacin and levofloxacin.'],
+  w:['Dược động học moxifloxacin không đổi đáng kể ở suy thận, nhưng chất chuyển hóa không hoạt tính M2 tăng 2,8 đến 7,5 lần và ý nghĩa lâm sàng chưa được nghiên cứu. Đây là so sánh gián tiếp dựa trên nhãn, không phải thử nghiệm đối đầu.','Moxifloxacin pharmacokinetics are not significantly altered in renal impairment, but the inactive metabolite M2 rises 2.8- to 7.5-fold with unstudied clinical implications. This is an indirect label-based comparison, not a head-to-head trial.'],r:'1–3'},
+ {t:['Nguy cơ QT cao (hạ kali, đang dùng amiodaron hoặc sotalol)','High QT risk (hypokalaemia, on amiodarone or sotalol)'],
+  p:['Ưu tiên kháng sinh nhóm khác không kéo dài QT khi có lựa chọn.','Prefer a non-QT-prolonging antibiotic class when an option exists.'],
+  a:['Nếu bắt buộc dùng fluoroquinolone: chỉnh kali và magnesi, ECG nền và theo dõi, cân nhắc ngừng thuốc chống loạn nhịp có thể thay thế.','If a fluoroquinolone is unavoidable: correct potassium and magnesium, baseline ECG and monitoring, consider alternatives to the antiarrhythmic.'],
+  x:['Cả ba thuốc: nhãn khuyên tránh dùng cùng thuốc chống loạn nhịp nhóm IA hoặc III hoặc khi hạ kali chưa điều chỉnh.','All three: labels advise avoiding use with class IA or III antiarrhythmics or uncorrected hypokalaemia.'],
+  w:['Chỉ moxifloxacin có số đo ΔQTc và yêu cầu theo dõi ECG ở xơ gan trên nhãn; nhãn ciprofloxacin và levofloxacin không nêu số đo, nên không thể xếp hạng định lượng ba thuốc từ nhãn.','Only moxifloxacin gives ΔQTc figures and an ECG monitoring requirement in cirrhosis on the label; the ciprofloxacin and levofloxacin labels give no figures, so the three cannot be ranked quantitatively from the labels.'],r:'1–3'},
+ {t:['Đang dùng tizanidin, theophyllin, duloxetin hoặc clozapin','Taking tizanidine, theophylline, duloxetine or clozapine'],
+  p:['Levofloxacin hoặc moxifloxacin (không ức chế CYP1A2 theo nhãn), vẫn theo dõi nồng độ theophyllin và tác dụng phụ.','Levofloxacin or moxifloxacin (no CYP1A2 inhibition per the label), still monitoring theophylline levels and adverse effects.'],
+  a:['Kháng sinh nhóm khác nếu chỉ định không có trong nhãn levofloxacin hay moxifloxacin.','Another class if the indication is not on the levofloxacin or moxifloxacin label.'],
+  x:['Ciprofloxacin: chống chỉ định với tizanidin; tránh với theophyllin và duloxetin.','Ciprofloxacin: contraindicated with tizanidine; avoid with theophylline and duloxetine.'],
+  w:['Ciprofloxacin ức chế CYP1A2: Cmax tizanidin tăng 7 lần và AUC tăng 10 lần.','Ciprofloxacin inhibits CYP1A2: tizanidine Cmax rises 7-fold and AUC 10-fold.'],r:'1–3'},
+ {t:['Người trên 60 tuổi dùng corticosteroid hoặc có phình động mạch chủ','Patient over 60 on corticosteroids or with aortic aneurysm'],
+  p:['Kháng sinh nhóm khác khi có lựa chọn.','A non-fluoroquinolone antibiotic when an option exists.'],
+  a:['Nếu bắt buộc dùng fluoroquinolone: dặn ngừng thuốc ngay khi đau gân, đau ngực, bụng hoặc lưng đột ngột; theo dõi sát.','If a fluoroquinolone is unavoidable: instruct to stop at once with tendon pain or sudden chest, abdominal or back pain; monitor closely.'],
+  x:['Cả ba thuốc: nguy cơ viêm gân và đứt gân tăng; phình động mạch chủ chỉ dùng khi không có thay thế (mục 5.9 của levofloxacin và moxifloxacin).','All three: higher tendinitis and tendon rupture risk; with aortic aneurysm use only when no alternative exists (section 5.9 of the levofloxacin and moxifloxacin labels).'],
+  w:['Cảnh báo nhóm fluoroquinolone của FDA (2016, 2018) và các mục trong nhãn.','FDA fluoroquinolone class warnings (2016, 2018) and label sections.'],r:'1–5'}
+];
+const QUIZ=[
+ {q:['Fluoroquinolone nào chống chỉ định khi dùng cùng tizanidin theo nhãn FDA?','Which fluoroquinolone is contraindicated with tizanidine on the FDA label?'],o:[['Ciprofloxacin','Ciprofloxacin'],['Levofloxacin','Levofloxacin'],['Moxifloxacin','Moxifloxacin']],a:0,e:['Ciprofloxacin ức chế CYP1A2; Cmax tizanidin tăng 7 lần và AUC tăng 10 lần.','Ciprofloxacin inhibits CYP1A2; tizanidine Cmax rises 7-fold and AUC 10-fold.'],r:'1'},
+ {q:['Thuốc nào không cần chỉnh liều theo chức năng thận theo nhãn?','Which drug needs no renal dose adjustment on its label?'],o:[['Ciprofloxacin','Ciprofloxacin'],['Levofloxacin','Levofloxacin'],['Moxifloxacin','Moxifloxacin']],a:2,e:['Dược động học moxifloxacin không đổi đáng kể ở suy thận, kể cả lọc máu.','Moxifloxacin pharmacokinetics are not significantly altered in renal impairment, including dialysis.'],r:'3'},
+ {q:['Moxifloxacin dạng uống cần cách antacid hoặc sắt như thế nào?','How should oral moxifloxacin be spaced from antacids or iron?'],o:[['Trước 2 giờ hoặc sau 6 giờ','2 h before or 6 h after'],['Trước 2 giờ hoặc sau 2 giờ','2 h before or 2 h after'],['Trước 4 giờ hoặc sau 8 giờ','4 h before or 8 h after']],a:2,e:['Nhãn moxifloxacin: uống trước 4 giờ hoặc sau 8 giờ cation hóa trị đa.','Moxifloxacin label: take 4 h before or 8 h after multivalent cations.'],r:'3'},
+ {q:['Thuốc nào có sinh khả dụng đường uống khoảng 99%?','Which drug has an oral bioavailability of about 99%?'],o:[['Ciprofloxacin','Ciprofloxacin'],['Levofloxacin','Levofloxacin'],['Moxifloxacin','Moxifloxacin']],a:1,e:['Levofloxacin được hấp thu gần hoàn toàn; đường uống và IV thay thế được cho nhau.','Levofloxacin is almost completely absorbed; oral and IV routes are interchangeable.'],r:'2'},
+ {q:['Ở CrCl 20–49 mL/phút, phác đồ levofloxacin 750 mg mỗi 24 giờ được chỉnh thế nào?','At CrCl 20–49 mL/min, how is the levofloxacin 750 mg every 24 h regimen adjusted?'],o:[['750 mg mỗi 48 giờ','750 mg every 48 h'],['500 mg mỗi 24 giờ','500 mg every 24 h'],['Không chỉnh','No adjustment']],a:0,e:['Bảng nhãn: CrCl 20–49 dùng 750 mg mỗi 48 giờ.','Label table: at CrCl 20–49 give 750 mg every 48 h.'],r:'2'},
+ {q:['Thuốc nào không có chỉ định UTI trên nhãn FDA?','Which drug has no UTI indication on the FDA label?'],o:[['Ciprofloxacin','Ciprofloxacin'],['Levofloxacin','Levofloxacin'],['Moxifloxacin','Moxifloxacin']],a:2,e:['Nhãn moxifloxacin không liệt kê UTI hay viêm tuyến tiền liệt.','The moxifloxacin label lists neither UTI nor prostatitis.'],r:'3'},
+ {q:['Thuốc nào có thời gian bán thải khoảng 4 giờ và dùng mỗi 12 giờ?','Which drug has a half-life of about 4 h and is dosed every 12 h?'],o:[['Ciprofloxacin','Ciprofloxacin'],['Levofloxacin','Levofloxacin'],['Moxifloxacin','Moxifloxacin']],a:0,e:['Ciprofloxacin t½ khoảng 4 giờ; liều thường mỗi 12 giờ.','Ciprofloxacin t½ is about 4 h; usual dosing every 12 h.'],r:'1'},
+ {q:['Điểm chung của cảnh báo đóng khung ở cả ba thuốc là gì?','What do the boxed warnings of all three drugs have in common?'],o:[['Chỉ nguy cơ kéo dài QT','QT prolongation only'],['Viêm gân, bệnh thần kinh ngoại biên, tác dụng thần kinh trung ương và làm nặng nhược cơ','Tendinitis, peripheral neuropathy, CNS effects and exacerbation of myasthenia gravis'],['Chỉ nguy cơ nhạy cảm ánh sáng','Photosensitivity only']],a:1,e:['Cả ba nhãn có cùng bốn nhóm biến cố trong cảnh báo đóng khung.','All three labels share the same four reaction groups in the boxed warning.'],r:'1–3'}
+];
+const NOTES=[
+ ['Nguồn dữ liệu: nhãn FDA hiện hành của Cipro, Levaquin và Avelox. Nhãn Levaquin (sửa đổi 6/2020) được dùng làm nhãn tham chiếu cho levofloxacin vì thương hiệu này đã ngừng bán tại Mỹ; biệt dược Cravit và Ciprobay có thể có nhãn lưu hành tại Việt Nam khác về chỉ định, hàm lượng và chống chỉ định.','Data source: current FDA labels of Cipro, Levaquin and Avelox. The Levaquin label (revised 6/2020) serves as the levofloxacin reference because that brand is discontinued in the US; Cravit and Ciprobay as registered in Vietnam may differ in indications, strengths and contraindications.'],
+ ['Nhãn FDA và SmPC châu Âu có thể khác nhau (ví dụ SmPC levofloxacin chống chỉ định động kinh, thai kỳ, cho con bú, trẻ em); trang này đối chiếu chính với nhãn FDA và chỉ nêu SmPC khi có ghi rõ.','FDA labels and EU SmPCs may differ (for example levofloxacin SmPCs contraindicate epilepsy, pregnancy, breastfeeding and children); this page relies mainly on FDA labels and cites an SmPC only where stated.'],
+ ['Độ thanh thải creatinin tính theo Cockcroft–Gault bằng cân nặng thực tế: ((140 − tuổi) × cân nặng) / (72 × creatinin mg/dL), nhân 0,85 nếu nữ. Ví dụ đã kiểm tra tay: nữ 60 tuổi, 50 kg, creatinin 1 mg/dL cho 47 mL/phút. Creatinin µmol/L được chia cho 88,4.','Creatinine clearance by Cockcroft–Gault with actual weight: ((140 − age) × weight) / (72 × creatinine mg/dL), × 0.85 if female. Hand-checked example: female, 60 years, 50 kg, creatinine 1 mg/dL gives 47 mL/min. Creatinine in µmol/L is divided by 88.4.'],
+ ['Các thử nghiệm và số liệu trên nhãn không so sánh trực tiếp với nhau (khác thiết kế, quần thể, thời điểm). Các tỷ lệ thành công của moxifloxacin trên nhãn không dùng để xếp hạng với hai thuốc còn lại.','Trial and label figures are not directly comparable (different designs, populations and eras). Moxifloxacin success rates on its label must not be used to rank it against the other two drugs.'],
+ ['Phân loại thế hệ fluoroquinolone là phân loại quy ước, không do nhãn quy định. Mã màu ở tổng quan nhanh là đánh giá của người dựng trang dựa trên nội dung nhãn, không phải thang điểm chính thức.','The fluoroquinolone generation grouping is a convention, not set by the labels. The colour coding in the quick matrix is the page author’s reading of label content, not an official scale.'],
+ ['Cảnh báo đóng khung chung cho cả nhóm; nhãn khuyến cáo chỉ dùng khi không có lựa chọn khác trong ABECB, viêm xoang cấp và UTI hoặc viêm bàng quang không biến chứng (FDA 2016). Cảnh báo phình và bóc tách động mạch chủ (FDA 12/2018) có trong nhãn levofloxacin và moxifloxacin; phần nhãn ciprofloxacin đã tải (sửa đổi 9/2016) chưa có mục này nên cần đối chiếu nhãn hiện hành.','The boxed warning applies to the whole class; labels advise use only when no alternative exists in ABECB, acute sinusitis and uncomplicated UTI or cystitis (FDA 2016). The aortic aneurysm and dissection warning (FDA 12/2018) appears in the levofloxacin and moxifloxacin labels; the ciprofloxacin label text retrieved (revised 9/2016) lacks it, so the current label must be checked.'],
+ ['Chưa kiểm chứng được trong phiên này: nội dung khuyến cáo của hướng dẫn ATS/IDSA 2019 (chỉ xác nhận được trích dẫn qua Crossref), phiên bản nhãn ciprofloxacin mới nhất, và ngưỡng nhạy cảm hiện hành của CLSI hoặc EUCAST (bảng ngưỡng trong nhãn có thể đã lỗi thời nên không đưa vào trang). Nhãn Cravit tại Việt Nam chưa được đối chiếu.','Not verifiable in this session: the recommendation text of the 2019 ATS/IDSA guideline (only the citation was confirmed via Crossref), the latest ciprofloxacin label version, and current CLSI or EUCAST breakpoints (label breakpoint tables may be outdated and are therefore omitted). The Vietnamese Cravit label was not checked.'],
+ ['Cách đọc: số trong ngoặc vuông [n] là số thứ tự tài liệu tham khảo ở cuối trang. Mã màu: lục thuận lợi, vàng hổ phách thận trọng, đỏ bất lợi hoặc hạn chế, xám trung tính. Công cụ tính liều chỉ hỗ trợ thẩm định, chạy trên trình duyệt và không lưu dữ liệu người bệnh. Ngày đối chiếu dữ liệu: 06/10/2026.','How to read: the number in square brackets [n] is the reference number at the end of the page. Colours: green favourable, amber caution, red unfavourable or limited, grey neutral. The dose tool supports review only, runs in the browser and stores no patient data. Data checked on 2026-10-06.']
+];
+const GLOSS=[
+ {h:['Bệnh lý và chỉ định','Conditions and indications'],rows:[
+  ['ABECB','Acute bacterial exacerbation of chronic bronchitis','Đợt cấp do vi khuẩn của viêm phế quản mạn','Acute bacterial exacerbation of chronic bronchitis','Đợt nặng lên cấp của bệnh lý phế quản mạn có nguyên nhân vi khuẩn.','Acute worsening of chronic bronchial disease with a bacterial cause.'],
+  ['COPD','Chronic obstructive pulmonary disease','Bệnh phổi tắc nghẽn mạn tính','Chronic obstructive pulmonary disease','Bệnh nền hô hấp mạn, hay gặp đợt cấp do vi khuẩn.','Chronic respiratory disease with frequent bacterial exacerbations.'],
+  ['CAP','Community-acquired pneumonia','Viêm phổi mắc phải cộng đồng','Community-acquired pneumonia','Viêm phổi khởi phát ngoài bệnh viện.','Pneumonia acquired outside hospital.'],
+  ['cIAI','Complicated intra-abdominal infection','Nhiễm khuẩn ổ bụng phức tạp','Complicated intra-abdominal infection','Nhiễm khuẩn lan ra ngoài cơ quan gây bệnh, thường kèm áp xe hoặc viêm phúc mạc.','Infection extending beyond the source organ, often with abscess or peritonitis.'],
+  ['SSSI','Skin and skin structure infection','Nhiễm khuẩn da và mô mềm','Skin and skin structure infection','Nhóm chỉ định về da và mô mềm.','Indication group covering skin and soft tissue.'],
+  ['UTI','Urinary tract infection','Nhiễm khuẩn đường tiết niệu','Urinary tract infection','Gồm viêm bàng quang và viêm bể thận.','Includes cystitis and pyelonephritis.'],
+  ['MDRSP','Multidrug-resistant Streptococcus pneumoniae','Phế cầu kháng đa thuốc','Multidrug-resistant Streptococcus pneumoniae','Phế cầu kháng từ hai nhóm kháng sinh trở lên theo định nghĩa trong nhãn.','Pneumococcus resistant to two or more antibiotic classes as defined in the label.'],
+  ['MSSA','Methicillin-susceptible Staphylococcus aureus','Tụ cầu vàng nhạy methicillin','Methicillin-susceptible Staphylococcus aureus','Tụ cầu vàng còn nhạy với methicillin.','Staphylococcus aureus still susceptible to methicillin.'],
+  ['ECG','Electrocardiogram','Điện tâm đồ','Electrocardiogram','Ghi hoạt động điện của tim; dùng đo khoảng QT.','Records cardiac electrical activity; used to measure the QT interval.']]},
+ {h:['Dược động học','Pharmacokinetics'],rows:[
+  ['AUC','Area under the concentration–time curve','Diện tích dưới đường cong nồng độ–thời gian','Area under the concentration–time curve','Đo mức phơi nhiễm toàn thân với thuốc.','Measures total systemic drug exposure.'],
+  ['Cmax','Maximum concentration','Nồng độ đỉnh','Maximum concentration','Nồng độ cao nhất trong huyết tương sau liều.','Highest plasma concentration after a dose.'],
+  ['Tmax','Time to maximum concentration','Thời gian đạt nồng độ đỉnh','Time to maximum concentration','Thời gian từ lúc uống đến nồng độ đỉnh.','Time from dosing to peak concentration.'],
+  ['t½','Elimination half-life','Thời gian bán thải','Elimination half-life','Thời gian để nồng độ huyết tương giảm một nửa.','Time for plasma concentration to fall by half.'],
+  ['CSF','Cerebrospinal fluid','Dịch não tủy','Cerebrospinal fluid','Dịch quanh não và tủy sống; nồng độ fluoroquinolone ở đây thường thấp hơn huyết thanh.','Fluid around brain and spinal cord; fluoroquinolone levels are usually below serum.'],
+  ['GFR','Glomerular filtration rate','Độ lọc cầu thận','Glomerular filtration rate','Tốc độ lọc của cầu thận; thanh thải thận của ciprofloxacin vượt GFR do bài tiết ở ống thận.','Glomerular filtration speed; ciprofloxacin renal clearance exceeds GFR because of tubular secretion.'],
+  ['Vd','Volume of distribution','Thể tích phân bố','Volume of distribution','Thể tích biểu kiến mà thuốc phân bố vào.','Apparent volume into which the drug distributes.'],
+  ['CYP','Cytochrome P450','Cytochrome P450','Cytochrome P450','Họ enzyme chuyển hóa thuốc ở gan.','Family of hepatic drug-metabolising enzymes.'],
+  ['M1, M2','Metabolites M1 and M2','Chất chuyển hóa M1 (sulfat), M2 (glucuronid)','Metabolites M1 (sulfate) and M2 (glucuronide)','Chất chuyển hóa không hoạt tính của moxifloxacin.','Inactive metabolites of moxifloxacin.'],
+  ['ELF','Epithelial lining fluid','Dịch lót biểu mô phế nang','Epithelial lining fluid','Lớp dịch phủ bề mặt phế nang; nồng độ thuốc ở đây phản ánh mức thấm vào phổi.','Fluid lining the alveolar surface; drug levels here reflect lung penetration.'],
+  ['IV','Intravenous','Tiêm truyền tĩnh mạch','Intravenous','Đường dùng qua tĩnh mạch.','Route given through a vein.'],
+  ['DNA','Deoxyribonucleic acid','Axit deoxyribonucleic','Deoxyribonucleic acid','Vật liệu di truyền của vi khuẩn; DNA gyrase là đích tác dụng.','Bacterial genetic material; DNA gyrase is a drug target.']]},
+ {h:['Thận, gan và liều','Renal, hepatic and dosing'],rows:[
+  ['CrCl','Creatinine clearance','Độ thanh thải creatinin','Creatinine clearance','Ước tính chức năng lọc của thận, tính bằng mL/phút.','Estimate of renal filtration, in mL/min.'],
+  ['SCr','Serum creatinine','Creatinin huyết thanh','Serum creatinine','Dùng trong công thức Cockcroft–Gault.','Used in the Cockcroft–Gault formula.'],
+  ['HD','Haemodialysis','Thẩm tách máu','Haemodialysis','Lọc máu ngoài cơ thể.','Extracorporeal blood filtration.'],
+  ['CAPD','Continuous ambulatory peritoneal dialysis','Lọc màng bụng liên tục ngoại trú','Continuous ambulatory peritoneal dialysis','Lọc máu qua màng bụng.','Dialysis through the peritoneal membrane.'],
+  ['INR','International normalised ratio','Tỷ số bình thường hóa quốc tế','International normalised ratio','Chỉ số theo dõi tác dụng warfarin.','Index used to monitor warfarin effect.']]},
+ {h:['An toàn và hướng dẫn','Safety and guidance'],rows:[
+  ['QT, QTc','QT interval; corrected QT','Khoảng QT; QT hiệu chỉnh','QT interval; corrected QT','Khoảng trên điện tâm đồ; kéo dài làm tăng nguy cơ xoắn đỉnh.','ECG interval; prolongation raises the risk of torsade de pointes.'],
+  ['IA, III','Vaughan Williams class IA and III','Nhóm IA và III theo Vaughan Williams','Vaughan Williams class IA and III','Nhóm thuốc chống loạn nhịp (quinidin, procainamid; amiodaron, sotalol).','Antiarrhythmic classes (quinidine, procainamide; amiodarone, sotalol).'],
+  ['CNS','Central nervous system','Hệ thần kinh trung ương','Central nervous system','Não và tủy sống.','Brain and spinal cord.'],
+  ['NSAID','Non-steroidal anti-inflammatory drug','Thuốc kháng viêm không steroid','Non-steroidal anti-inflammatory drug','Nhóm giảm đau kháng viêm.','Anti-inflammatory analgesic class.'],
+  ['FDA','Food and Drug Administration','Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ','US Food and Drug Administration','Cơ quan phê duyệt nhãn thuốc tại Mỹ.','US regulator approving drug labels.'],
+  ['SmPC','Summary of Product Characteristics','Tóm tắt đặc tính sản phẩm','Summary of Product Characteristics','Văn bản thông tin thuốc kiểu châu Âu.','European-style drug information document.'],
+  ['ATS/IDSA','American Thoracic Society / Infectious Diseases Society of America','Hội Lồng ngực Hoa Kỳ / Hội Bệnh Truyền nhiễm Hoa Kỳ','American Thoracic Society / Infectious Diseases Society of America','Hai hội đồng ban hành hướng dẫn về CAP.','The two societies issuing the CAP guideline.'],
+  ['SFDA','Saudi Food and Drug Authority','Cơ quan Thực phẩm và Dược phẩm Ả Rập Xê Út','Saudi Food and Drug Authority','Nguồn của SmPC levofloxacin kiểu châu Âu được dùng để tham chiếu chống chỉ định.','Source of the EU-style levofloxacin SmPC used for contraindication reference.'],
+  ['NSAID','Non-steroidal anti-inflammatory drug','Thuốc chống viêm không steroid','Non-steroidal anti-inflammatory drug','Dùng liều rất cao cùng fluoroquinolone có thể làm tăng nguy cơ co giật.','At very high doses with fluoroquinolones may raise seizure risk.'],
+  ['CLSI, EUCAST','Clinical and Laboratory Standards Institute; European Committee on Antimicrobial Susceptibility Testing','Hai tổ chức ban hành ngưỡng nhạy cảm kháng sinh','Two bodies issuing antimicrobial susceptibility breakpoints','Dùng để diễn giải kháng sinh đồ.','Used to interpret susceptibility results.']]}
+];
+const REFS=[
+ 'Drugs.com. Cipro tablets: package insert / prescribing information [Internet]. Bayer HealthCare Pharmaceuticals Inc.; FDA label revised 2016 Sep; page updated 2026 Mar 25 [cited 2026 Oct 6]. Available from: https://www.drugs.com/pro/cipro-tablets.html',
+ 'Drugs.com. Levaquin (levofloxacin) tablets: package insert / prescribing information [Internet]. Janssen Pharmaceuticals, Inc.; FDA label revised 2020 Jun; page updated 2026 Jan 12 [cited 2026 Oct 6]. Available from: https://www.drugs.com/pro/levaquin.html',
+ 'Bayer HealthCare Pharmaceuticals Inc. AVELOX (moxifloxacin) tablets and injection: full prescribing information [Internet]. Silver Spring (MD): U.S. Food and Drug Administration; revised 2025 Jul [cited 2026 Oct 6]. Available from: https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/021085s069%2C021277s065lbl.pdf',
+ 'U.S. Food and Drug Administration. FDA Drug Safety Communication: FDA updates warnings for oral and injectable fluoroquinolone antibiotics due to disabling side effects [Internet]. Silver Spring (MD): FDA; 2016 Jul 26 [cited 2026 Oct 6]. Available from: https://www.fda.gov/Drugs/DrugSafety/ucm511530.htm',
+ 'U.S. Food and Drug Administration. FDA Drug Safety Communication: FDA warns about increased risk of ruptures or tears in the aorta blood vessel with fluoroquinolone antibiotics in certain patients [Internet]. Silver Spring (MD): FDA; 2018 Dec 20 [cited 2026 Oct 6]. Available from: https://www.fda.gov/Drugs/DrugSafety/ucm628753.htm',
+ 'Saudi Food and Drug Administration. Levoflox 500 mg film-coated tablets: summary of product characteristics (EU-style) [Internet]. Riyadh: SFDA; [cited 2026 Oct 6]. Available from: https://sdi.sfda.gov.sa/home/Result?drugId=818',
+ 'Metlay JP, Waterer GW, Long AC, Anzueto A, Brozek J, Crothers K, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200(7):e45-e67. doi:10.1164/rccm.201908-1581ST'
+];
+
+function ic(n){
+ const ped='<ellipse cx="32" cy="54" rx="22" ry="6" fill="url(#g-ped)" stroke="#aab6c9" stroke-width="1"/>';
+ const w=(i)=>'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'+ped+i+'</svg>';
+ if(n==='table')return w('<rect x="14" y="14" width="36" height="34" rx="6" fill="url(#g-blue)"/><rect x="14" y="14" width="36" height="9" rx="4" fill="#ffffff55"/><path d="M20 30h24M20 36h24M20 42h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>');
+ if(n==='matrix')return w('<rect x="14" y="14" width="36" height="34" rx="6" fill="url(#g-vio)"/><rect x="19" y="19" width="10" height="9" rx="2" fill="#86efac"/><rect x="35" y="19" width="10" height="9" rx="2" fill="#fde68a"/><rect x="19" y="33" width="10" height="9" rx="2" fill="#fca5a5"/><rect x="35" y="33" width="10" height="9" rx="2" fill="#e2e8f0"/>');
+ if(n==='calc')return w('<rect x="17" y="10" width="30" height="38" rx="6" fill="url(#g-teal)"/><rect x="21" y="15" width="22" height="9" rx="2" fill="#ecfeff"/><g fill="#fff"><circle cx="25" cy="31" r="2.6"/><circle cx="32" cy="31" r="2.6"/><circle cx="39" cy="31" r="2.6"/><circle cx="25" cy="39" r="2.6"/><circle cx="32" cy="39" r="2.6"/><circle cx="39" cy="39" r="2.6"/></g>');
+ if(n==='case')return w('<circle cx="32" cy="30" r="19" fill="url(#r-red)"/><path d="M32 20v20M22 30h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>');
+ if(n==='quiz')return w('<circle cx="32" cy="30" r="19" fill="url(#g-gold)"/><text x="32" y="39" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">?</text>');
+ return w('');
+}
+
+function app(){
+ return {
+  lang:'vi',view:'table',band:'all',sel:['cip','lev','mox'],
+  p:{age:45,wt:70,sex:'M',scr:1.0,unit:'mgdl',dial:'none',cp:'none',ind:'cap',round:false,tiz:false,theo:false,cyp:false,qt:false,dm:false,warf:false,cat:false,ster:false,mg:false,epi:false,aneu:false,preg:false},
+  qi:0,qa:null,score:0,
+  DATA,DRUGS,TABS,BANDS,MATRIX,IND,FLAGS,CASES,QUIZ,NOTES,GLOSS,REFS,
+  T(x){return x[this.lang==='vi'?0:1]},
+  UI(k){const v=UIT[k];return v?v[this.lang==='vi'?0:1]:k},
+  ic,evalDose,
+  selDrugs(){return DRUGS.filter(d=>this.sel.includes(d.k))},
+  selNames(){return this.selDrugs().map(d=>d.n).join(', ')},
+  toggle(k){
+    if(this.sel.includes(k)){if(this.sel.length>2)this.sel=this.sel.filter(x=>x!==k)}
+    else this.sel=DRUGS.map(d=>d.k).filter(x=>this.sel.includes(x)||x===k);
+  },
+  get ROWS(){return ROWS},
+  groupedRows(){
+    return BANDS.filter(b=>this.band==='all'||this.band===b.k).map(b=>({b,rows:ROWS.filter(r=>r.b===b.k)}));
+  },
+  parts(t){
+    if(!t||t.length<=95)return [t];
+    const a=t.split(/(?<=[.;])\s+/).map(s=>s.trim()).filter(Boolean);
+    return a.length?a:[t];
+  },
+  crclTxt(){
+    const v=crclVal(this.p);
+    if(v===null)return '—';
+    return v.toFixed(0).replace('.',',')+' mL/'+(this.lang==='vi'?'phút':'min');
+  },
+  pick(i){if(this.qa!==null)return;this.qa=i;if(i===QUIZ[this.qi].a)this.score++},
+  next(){this.qa=null;this.qi++},
+  resetQuiz(){this.qi=0;this.qa=null;this.score=0}
+ }
+}
+</script>
+</body>
+</html>

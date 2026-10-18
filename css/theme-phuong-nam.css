@@ -1,0 +1,5 @@
+/* Lớp theme theo đơn vị: CHỈ đổi màu nhấn. Logo và tên đơn vị đặt trong index.html (data-unit).
+ * Phương Nam: tím chàm theo bộ nhận diện slide Khoa Dược Lâm Sàng – BVĐK Phương Nam (#2D1B69, #4B3A9B).
+ * Đổi đơn vị: sửa thuộc tính data-unit trên thẻ <html> và tên trong .app-bar. */
+:root[data-unit="phuong-nam"]{--brand:#4B3A9B;--brand-ink:#2D1B69;--val:#ece8f8}
+:root[data-unit="phuong-chau"]{--brand:#0a8f9b;--brand-ink:#0b5f69;--val:#e0f2f3} /* màu tạm, chờ bộ nhận diện chính thức */

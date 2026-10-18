@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-10-18",
+  "source": "Danh mục nội bộ các trang tham khảo ClinPharmAI. Tiêu đề lấy từ thẻ <title> của từng tệp gốc; nội dung chuyên môn và nguồn trích dẫn nằm trong chính từng trang.",
+  "status": "verified",
+  "categories": [
+    { "id": "huong-dan", "label": "Hướng dẫn điều trị" },
+    { "id": "so-sanh", "label": "So sánh dược lý" },
+    { "id": "thong-tin-thuoc", "label": "Thông tin thuốc" },
+    { "id": "infographic", "label": "Infographic" }
+  ],
+  "records": [
+    { "id": "esc-2026-suy-tim", "file": "cap-nhat-esc-2026-suy-tim.html", "category": "huong-dan", "title": "ESC 2026 – Suy tim", "subtitle": "ESC Heart Failure Guidelines – Infographic & Analytics Dashboard", "tags": ["tim mạch", "suy tim", "ESC"] },
+    { "id": "ada-easd-2026-dtd", "file": "ada-easd-2026-dai-thao-duong-tip-2.html", "category": "huong-dan", "title": "ADA/EASD 2026 – Đái tháo đường típ 2", "subtitle": "Đồng thuận ADA/EASD 2026 – Quản lý đái tháo đường típ 2", "tags": ["nội tiết", "đái tháo đường", "ADA", "EASD"] },
+    { "id": "aha-ckm-2026", "file": "aha-acc-ada-ckm-syndrome-2026.html", "category": "huong-dan", "title": "AHA/ACC/ADA/ASN 2026 – Hội chứng tim–thận–chuyển hoá", "subtitle": "2026 AHA/ACC/ADA/ASN CKM Syndrome Guideline – Visual Clinical Hub", "tags": ["tim mạch", "thận", "chuyển hoá", "CKM"] },
+    { "id": "idsa-2026-gram-am", "file": "idsa-2026-gram-am-khang-thuoc.html", "category": "huong-dan", "title": "IDSA 2026 – Gram âm kháng thuốc", "subtitle": "Hướng dẫn IDSA 2026: phác đồ kháng sinh ưu tiên và thay thế", "tags": ["kháng sinh", "nhiễm khuẩn", "Gram âm", "IDSA"] },
+    { "id": "ash-2026-thieu-sat", "file": "ash-2026-iron-deficiency.html", "category": "huong-dan", "title": "ASH 2026 – Thiếu sắt", "subtitle": "2026 ASH Iron Deficiency Guideline – Visual Clinical Hub", "tags": ["huyết học", "thiếu máu", "sắt", "ASH"] },
+    { "id": "acr-2026-thoai-hoa-khop", "file": "acr-2026-osteoarthritis.html", "category": "huong-dan", "title": "ACR 2026 – Thoái hoá khớp", "subtitle": "2026 ACR Osteoarthritis Guideline – Visual Clinical Hub", "tags": ["cơ xương khớp", "thoái hoá khớp", "ACR"] },
+    { "id": "so-sanh-statin", "file": "statin-7-so-sanh-duoc-ly-lam-sang.html", "category": "so-sanh", "title": "So sánh 7 statin", "subtitle": "Tra cứu, quy đổi liều và lựa chọn theo tình huống", "tags": ["statin", "lipid", "tim mạch"] },
+    { "id": "so-sanh-carbapenem", "file": "so-sanh-carbapenem-duoc-ly-lam-sang.html", "category": "so-sanh", "title": "So sánh carbapenem", "subtitle": "Dược lý lâm sàng nhóm carbapenem", "tags": ["kháng sinh", "carbapenem", "meropenem", "imipenem", "ertapenem"] },
+    { "id": "so-sanh-fluoroquinolone", "file": "so-sanh-fluoroquinolone-duoc-ly-lam-sang.html", "category": "so-sanh", "title": "So sánh fluoroquinolone", "subtitle": "Dược lý lâm sàng nhóm fluoroquinolone", "tags": ["kháng sinh", "quinolon", "levofloxacin", "ciprofloxacin", "moxifloxacin"] },
+    { "id": "so-sanh-macrolid", "file": "so-sanh-macrolid-duoc-ly-lam-sang.html", "category": "so-sanh", "title": "So sánh macrolid", "subtitle": "Dược lý lâm sàng nhóm macrolid", "tags": ["kháng sinh", "macrolid", "azithromycin", "clarithromycin"] },
+    { "id": "so-sanh-ppi", "file": "so-sanh-ppi-duoc-ly-lam-sang.html", "category": "so-sanh", "title": "So sánh 5 thuốc ức chế bơm proton", "subtitle": "Dược lý lâm sàng nhóm PPI", "tags": ["tiêu hoá", "PPI", "omeprazol", "esomeprazol", "pantoprazol"] },
+    { "id": "ttt-lipitor", "file": "Lipitor_Tai_lieu_thong_tin_thuoc.html", "category": "thong-tin-thuoc", "title": "Lipitor (atorvastatin)", "subtitle": "Tài liệu thông tin thuốc", "tags": ["atorvastatin", "statin", "lipid"] },
+    { "id": "ttt-meronem", "file": "Meronem_IV_Tai_lieu_thong_tin_thuoc.html", "category": "thong-tin-thuoc", "title": "Meronem IV (meropenem)", "subtitle": "Tài liệu thông tin thuốc", "tags": ["meropenem", "carbapenem", "kháng sinh"] },
+    { "id": "info-azithro-mo-lay-thai", "file": "azithromycin-du-phong-mo-lay-thai.html", "category": "infographic", "title": "Azithromycin dự phòng trong mổ lấy thai", "subtitle": "Infographic thẩm định y khoa (JAMA 2026)", "tags": ["sản khoa", "kháng sinh dự phòng", "azithromycin"] },
+    { "id": "info-sstis-s-aureus", "file": "nhiem-trung-da-mo-mem-staphylococcus-aureus.html", "category": "infographic", "title": "Nhiễm trùng da – mô mềm do S. aureus", "subtitle": "Chẩn đoán và điều trị SSTIs", "tags": ["kháng sinh", "da mô mềm", "tụ cầu", "MRSA"] }
+  ]
+}

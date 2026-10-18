@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-10-18",
+  "source": "Tài liệu tham khảo cho các công thức trong js/calc-core.js, đánh số theo thứ tự xuất hiện lần đầu (Vancouver).",
+  "status": "unverified",
+  "records": [
+    { "id": "1", "used_for": "Cockcroft–Gault", "citation": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41." },
+    { "id": "2", "used_for": "CKD-EPI 2021", "citation": "Inker LA, Eneanya ND, Coresh J, Tighiouart H, Wang D, Sang Y, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med. 2021;385(19):1737-49." },
+    { "id": "3", "used_for": "Schwartz cạnh giường", "citation": "Schwartz GJ, Muñoz A, Schneider MF, Mak RH, Kaskel F, Warady BA, et al. New equations to estimate GFR in children with CKD. J Am Soc Nephrol. 2009;20(3):629-37." },
+    { "id": "4", "used_for": "Cân nặng lý tưởng Devine", "citation": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650-5." },
+    { "id": "5", "used_for": "Diện tích da Mosteller", "citation": "Mosteller RD. Simplified calculation of body-surface area. N Engl J Med. 1987;317(17):1098." },
+    { "id": "6", "used_for": "Phân độ GFR (G1–G5)", "citation": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314." },
+    { "id": "7", "used_for": "Cân nặng hiệu chỉnh (hệ số 0,4)", "citation": "Bauer LA. Applied clinical pharmacokinetics. 3rd ed. New York: McGraw-Hill Education; 2014." },
+    { "id": "8", "used_for": "Hệ số quy đổi creatinine 88,4", "citation": "Hệ đơn vị SI cho creatinine (khối lượng phân tử 113,12 g/mol); cần đối chiếu với tài liệu xét nghiệm của đơn vị." }
+  ]
+}

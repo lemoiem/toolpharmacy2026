@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-10-18",
+  "source": "6. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.",
+  "status": "unverified",
+  "unit": "mL/phút/1,73 m²",
+  "records": [
+    { "id": "G1", "min": 90, "range": "≥ 90", "term_en": "Normal or high" },
+    { "id": "G2", "min": 60, "range": "60–89", "term_en": "Mildly decreased" },
+    { "id": "G3a", "min": 45, "range": "45–59", "term_en": "Mildly to moderately decreased" },
+    { "id": "G3b", "min": 30, "range": "30–44", "term_en": "Moderately to severely decreased" },
+    { "id": "G4", "min": 15, "range": "15–29", "term_en": "Severely decreased" },
+    { "id": "G5", "min": 0, "range": "< 15", "term_en": "Kidney failure" }
+  ]
+}
